@@ -97,6 +97,34 @@ export async function adminListAuditLogs() {
   return data || [];
 }
 
+export async function adminListSafetyReports() {
+  const { data, error } = await supabase
+    .from('safety_reports')
+    .select('*')
+    .order('created_at', { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function adminResolveSafetyReport({ id, status, adminUserId }) {
+  const { data, error } = await supabase
+    .from('safety_reports')
+    .update({ status, reviewed_by: adminUserId, reviewed_at: new Date().toISOString() })
+    .eq('id', id)
+    .select()
+    .single();
+  if (error) throw error;
+
+  await supabase.from('admin_audit_logs').insert({
+    actor_user_id: adminUserId,
+    action: `safety_report_${status}`,
+    target_table: 'safety_reports',
+    target_id: id,
+    details: { status },
+  });
+  return data;
+}
+
 async function sha256Hex(input) {
   const buf = new TextEncoder().encode(input);
   const hash = await crypto.subtle.digest('SHA-256', buf);

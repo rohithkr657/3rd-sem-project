@@ -5,6 +5,8 @@ import { ProtectedRoute } from '../components/shared/ProtectedRoute';
 import { HomePage } from '../features/discovery/HomePage';
 import { AboutPage } from '../features/discovery/AboutPage';
 import { ExploreSportsPage } from '../features/sports/ExploreSportsPage';
+import { OpportunitiesPage } from '../features/opportunities/OpportunitiesPage';
+import { MessagesPage } from '../features/messages/MessagesPage';
 import { DiscoverAthletesPage } from '../features/discovery/DiscoverAthletesPage';
 import { PublicAthleteProfilePage } from '../features/athletes/PublicAthleteProfilePage';
 import { ContactPage } from '../features/inquiries/ContactPage';
@@ -41,6 +43,15 @@ export const router = createBrowserRouter([
       { path: '/', element: <HomePage /> },
       { path: '/about', element: <AboutPage /> },
       { path: '/sports', element: <ExploreSportsPage /> },
+      { path: '/opportunities', element: <OpportunitiesPage /> },
+      {
+        path: '/messages',
+        element: (
+          <ProtectedRoute>
+            <MessagesPage />
+          </ProtectedRoute>
+        ),
+      },
       { path: '/discover', element: <DiscoverAthletesPage /> },
       { path: '/athletes/:athleteId', element: <PublicAthleteProfilePage /> },
       { path: '/contact', element: <ContactPage /> },

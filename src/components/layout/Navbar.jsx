@@ -8,6 +8,7 @@ import { getDashboardRoute } from '../shared/ProtectedRoute';
 const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/discover', label: 'Discover' },
+  { to: '/opportunities', label: 'Opportunities' },
   { to: '/sports', label: 'Sports' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
