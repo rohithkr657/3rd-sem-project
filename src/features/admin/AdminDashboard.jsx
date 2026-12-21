@@ -16,6 +16,7 @@ import {
   Zap,
   ShieldCheck,
   ArrowUpRight,
+  Flag,
 } from 'lucide-react';
 import heroStadium from '../../assets/hero-stadium.jpg';
 import { useAuth } from '../../hooks/useAuth';
@@ -31,6 +32,8 @@ import {
   adminCreateStaffInvitation,
   adminRevokeStaffInvitation,
   adminListAuditLogs,
+  adminListSafetyReports,
+  adminResolveSafetyReport,
 } from '../../services/adminService';
 import { listSports, createSport, updateSport } from '../../services/sportsService';
 import { DashboardShell } from '../../components/dashboard/DashboardShell';
@@ -65,6 +68,7 @@ export function AdminDashboard() {
   const [staffInvites, setStaffInvites] = useState([]);
   const [sports, setSports] = useState([]);
   const [auditLogs, setAuditLogs] = useState([]);
+  const [safetyReports, setSafetyReports] = useState([]);
 
   const [rejectTarget, setRejectTarget] = useState(null);
   const [rejectReason, setRejectReason] = useState('');
@@ -78,7 +82,7 @@ export function AdminDashboard() {
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [a, u, m, inq, si, sp, logs] = await Promise.all([
+      const [a, u, m, inq, si, sp, logs, reps] = await Promise.all([
         adminListAthletes(),
         adminListUsers(),
         adminListMedia(),
@@ -86,6 +90,7 @@ export function AdminDashboard() {
         adminListStaffInvitations(),
         listSports({ includeInactive: true }),
         adminListAuditLogs(),
+        adminListSafetyReports(),
       ]);
       setAthletes(a);
       setUsers(u);
@@ -94,6 +99,7 @@ export function AdminDashboard() {
       setStaffInvites(si);
       setSports(sp);
       setAuditLogs(logs);
+      setSafetyReports(reps);
     } catch (err) {
       setFeedback({ type: 'error', text: getFriendlyError(err) });
     } finally {
@@ -222,10 +228,21 @@ export function AdminDashboard() {
     }
   };
 
+  const handleResolveReport = async (id, status) => {
+    try {
+      await adminResolveSafetyReport({ id, status, adminUserId: user.id });
+      await loadAll();
+      notify('success', `Safety report marked as ${status}.`);
+    } catch (err) {
+      notify('error', getFriendlyError(err));
+    }
+  };
+
   const pendingAthletes = athletes.filter((a) => a.verification_status === 'pending');
   const verifiedAthletes = athletes.filter((a) => a.verification_status === 'verified');
   const staffCount = users.filter((u) => ['coach', 'scout'].includes(u.role)).length;
   const newInquiries = inquiries.filter((i) => i.status === 'new');
+  const openReports = safetyReports.filter((r) => r.status === 'open');
 
   // Real monthly analytics computed from Supabase timestamps
   const userSeries = buildMonthlySeries(users, 'created_at', 6);
@@ -247,6 +264,7 @@ export function AdminDashboard() {
     { id: 'inquiries', label: 'Inquiries', icon: MessageSquare, count: newInquiries.length },
     { id: 'media', label: 'Media Moderation', icon: Film, count: media.length },
     { id: 'sports', label: 'Sports', icon: Trophy, count: sports.length },
+    { id: 'reports', label: 'Safety Reports', icon: Flag, count: openReports.length },
     { id: 'audit', label: 'Audit Logs', icon: ClipboardList },
   ];
 
@@ -694,6 +712,42 @@ export function AdminDashboard() {
                 </div>
               </Card>
             </div>
+          )}
+
+          {tab === 'reports' && (
+            <Card>
+              <h3 className="font-semibold text-white mb-4">Safety Reports ({safetyReports.length})</h3>
+              {safetyReports.length === 0 ? (
+                <EmptyState icon={Flag} title="No safety reports submitted" description="Reports filed by users against opportunities or profiles appear here for moderation." />
+              ) : (
+                <div className="space-y-3">
+                  {safetyReports.map((r) => (
+                    <div key={r.id} className="bg-white/[0.05] border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-semibold text-white">{r.target_name || r.target_id}</span>
+                          <Badge tone="orange" className="capitalize">{r.target_type}</Badge>
+                          <StatusBadge status={r.status} />
+                        </div>
+                        <p className="text-xs text-white/75 mt-1">{r.reason}</p>
+                        {r.details && <p className="text-xs text-white/55 mt-1">{r.details}</p>}
+                        <p className="text-[11px] text-white/40 mt-1">{formatDateTime(r.created_at)}</p>
+                      </div>
+                      {r.status === 'open' && (
+                        <div className="flex items-center gap-2 shrink-0">
+                          <Button size="sm" variant="success" onClick={() => handleResolveReport(r.id, 'resolved')}>
+                            Resolve
+                          </Button>
+                          <Button size="sm" variant="secondary" onClick={() => handleResolveReport(r.id, 'dismissed')}>
+                            Dismiss
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Card>
           )}
 
           {tab === 'audit' && (
