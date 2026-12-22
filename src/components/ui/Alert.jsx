@@ -2,10 +2,10 @@ import React from 'react';
 import { AlertCircle, CheckCircle2, Info, AlertTriangle } from 'lucide-react';
 
 const STYLES = {
-  error: { wrap: 'bg-[#E86A2C]/14 border-[#E86A2C]/45 text-white', icon: AlertCircle, iconColor: 'text-[#E86A2C]' },
-  success: { wrap: 'bg-white/[0.08] border-[#E86A2C]/40 text-white', icon: CheckCircle2, iconColor: 'text-[#E86A2C]' },
+  error: { wrap: 'bg-[#2563EB]/14 border-[#2563EB]/45 text-white', icon: AlertCircle, iconColor: 'text-[#2563EB]' },
+  success: { wrap: 'bg-white/[0.08] border-[#2563EB]/40 text-white', icon: CheckCircle2, iconColor: 'text-[#2563EB]' },
   warning: { wrap: 'bg-amber-400/12 border-amber-400/35 text-amber-100', icon: AlertTriangle, iconColor: 'text-amber-300' },
-  info: { wrap: 'bg-white/[0.06] border-white/15 text-white/90', icon: Info, iconColor: 'text-[#E86A2C]' },
+  info: { wrap: 'bg-white/[0.06] border-white/15 text-white/90', icon: Info, iconColor: 'text-[#2563EB]' },
 };
 
 export function Alert({ type = 'info', title, children, className = '' }) {

@@ -17,7 +17,7 @@ export function AthleteCard({ athlete, actions }) {
           {avatarUrl ? (
             <img src={avatarUrl} alt={athlete.full_name} className="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0" />
           ) : (
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#E86A2C] to-[#A84316] flex items-center justify-center text-white font-extrabold text-lg shrink-0 shadow-[0_6px_20px_rgba(232,106,44,0.28)]">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#1E3A8A] flex items-center justify-center text-white font-extrabold text-lg shrink-0 shadow-[0_6px_20px_rgba(37,99,235,0.28)]">
               {getInitials(athlete.full_name)}
             </div>
           )}
@@ -26,11 +26,11 @@ export function AthleteCard({ athlete, actions }) {
             <div className="flex items-center gap-1.5">
               <h3 className="text-base font-bold text-white truncate">{athlete.full_name}</h3>
               {athlete.verification_status === 'verified' && (
-                <BadgeCheck className="w-4 h-4 text-[#E86A2C] shrink-0" title="Verified Athlete" />
+                <BadgeCheck className="w-4 h-4 text-[#2563EB] shrink-0" title="Verified Athlete" />
               )}
             </div>
             <p className="text-xs text-white/55 flex items-center gap-1 mt-1 truncate">
-              <MapPin className="w-3.5 h-3.5 shrink-0 text-[#E86A2C]/80" />
+              <MapPin className="w-3.5 h-3.5 shrink-0 text-[#2563EB]/80" />
               {formatLocation(athlete.city, athlete.district, athlete.state)}
             </p>
             {primarySport && (
@@ -51,14 +51,14 @@ export function AthleteCard({ athlete, actions }) {
         <div className="flex items-center gap-3 text-xs text-white/55">
           {athlete.age_group && <span>{athlete.age_group}</span>}
           {athlete.achievement_count > 0 && (
-            <span className="inline-flex items-center gap-1 text-[#FDBA94]">
+            <span className="inline-flex items-center gap-1 text-[#93C5FD]">
               <Award className="w-3.5 h-3.5" /> {athlete.achievement_count}
             </span>
           )}
         </div>
         <div className="flex items-center gap-2">
           {actions}
-          <Link to={`/athletes/${athlete.athlete_id}`} className="inline-flex items-center gap-1 text-xs font-semibold text-[#E86A2C] hover:text-white transition-colors">
+          <Link to={`/athletes/${athlete.athlete_id}`} className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-white transition-colors">
             Profile <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>

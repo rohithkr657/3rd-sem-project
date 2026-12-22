@@ -28,8 +28,14 @@ import { Modal } from '../../components/ui/Modal';
 import { Input, Textarea, Select } from '../../components/ui/Input';
 import { MediaPreview } from '../../components/shared/MediaPreview';
 import {
-  SmoothLineChart,
-  MiniSparkline,
+  ActivityMatrixCard,
+  CapsuleBarCard,
+  DualCurveMiniCard,
+  MultiWaveScoreCard,
+  RadialGaugeCard,
+  SpectrumActivityCard,
+} from '../../components/dashboard/AthleteGlassWidgets';
+import {
   buildMonthlySeries,
 } from '../../components/dashboard/SmoothLineChart';
 import { formatDate, formatLocation, getFriendlyError, getInitials } from '../../utils/formatters';
@@ -141,7 +147,7 @@ export function PublicAthleteProfilePage() {
       <div className="mb-5">
         <Link
           to="/discover"
-          className="inline-flex items-center gap-2 text-xs font-medium text-white/60 hover:text-[#E86A2C] transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-medium text-white/60 hover:text-[#2563EB] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Discover Athletes
         </Link>
@@ -153,157 +159,200 @@ export function PublicAthleteProfilePage() {
         </div>
       )}
 
-      {/* Large Rounded Glass Portfolio Container matching Reference Dashboard */}
-      <div className="rounded-[28px] sm:rounded-[34px] glass-panel p-5 sm:p-7 space-y-5">
-        {/* Top Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Left 7 Cols: Cinematic Player Hero Panel */}
-          <div className="lg:col-span-7 relative rounded-[26px] overflow-hidden border border-white/[0.12] bg-gradient-to-br from-[#16202A] via-[#0F172A] to-[#271710] min-h-[380px] flex flex-col justify-between p-6 sm:p-8 shadow-2xl">
-            <img
-              src={arenaHeroRed}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-28 mix-blend-lighten"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0D1319]/94 via-[#0D1319]/72 to-transparent"
-            />
+      {/* Large Rounded Dark Glass Athlete Portfolio Container */}
+      <div className="rounded-[28px] sm:rounded-[34px] bg-[#060C16]/90 backdrop-blur-2xl border border-white/[0.12] p-5 sm:p-7 space-y-5 shadow-[0_28px_80px_rgba(0,0,0,0.65)]">
+        {/* Cinematic Athlete Hero Header */}
+        <div className="relative rounded-[26px] overflow-hidden border border-white/[0.12] bg-gradient-to-br from-[#10213A] via-[#08111E] to-[#0E2750] min-h-[300px] flex flex-col justify-between p-6 sm:p-8 shadow-2xl">
+          <img
+            src={avatarUrl || arenaHeroRed}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-28"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08111E]/95 via-[#08111E]/72 to-[#060C16]/80"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 right-16 w-[380px] h-[220px] rounded-full bg-[#2563EB]/20 blur-[90px]"
+          />
 
-            <div className="relative z-10 flex flex-col sm:flex-row sm:items-center gap-6">
-              {/* Prominent Athlete Photograph */}
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-6">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
                   alt={athlete.full_name}
-                  className="w-28 h-28 sm:w-36 sm:h-36 rounded-[24px] object-cover border-2 border-[#E86A2C]/60 shadow-[0_14px_40px_rgba(0,0,0,0.6)] shrink-0"
+                  className="w-28 h-28 sm:w-32 sm:h-32 rounded-[24px] object-cover border-2 border-[#3B82F6]/60 shadow-[0_14px_40px_rgba(0,0,0,0.6)] shrink-0"
                 />
               ) : (
-                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[24px] bg-gradient-to-br from-[#E86A2C] to-[#8C3510] flex items-center justify-center text-white font-extrabold text-4xl shrink-0 border-2 border-white/20 shadow-[0_14px_40px_rgba(232,106,44,0.3)]">
+                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-[24px] bg-gradient-to-br from-[#2563EB] to-[#1E3A8A] flex items-center justify-center text-white font-extrabold text-4xl shrink-0 border-2 border-white/20 shadow-[0_14px_40px_rgba(37,99,235,0.35)]">
                   {getInitials(athlete.full_name)}
                 </div>
               )}
 
               <div className="space-y-2.5 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E86A2C]/18 border border-[#E86A2C]/45 text-[11px] font-semibold uppercase tracking-wider text-white">
-                    <BadgeCheck className="w-3.5 h-3.5 text-[#E86A2C]" /> Verified Player
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2563EB]/20 border border-[#60A5FA]/45 text-[11px] font-semibold uppercase tracking-wider text-white">
+                    <BadgeCheck className="w-3.5 h-3.5 text-[#60A5FA]" /> Verified Athlete
                   </span>
-                  {primarySport && <Badge tone="slate">{primarySport.sport_name}</Badge>}
+                  {primarySport && <Badge tone="blue">{primarySport.sport_name}</Badge>}
+                  {primarySport?.position && <Badge tone="slate">{primarySport.position}</Badge>}
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
                   {athlete.full_name}
                 </h1>
 
-                <p className="text-xs sm:text-sm text-white/65 flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-[#E86A2C] shrink-0" />
+                <p className="text-xs sm:text-sm text-[#9DB0C7] flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-[#60A5FA] shrink-0" />
                   {formatLocation(athlete.city, athlete.district, athlete.state)}
                 </p>
-
-                {isStaff && (
-                  <div className="flex flex-wrap gap-2.5 pt-2">
-                    <Button size="sm" icon={Send} onClick={() => setInviteOpen(true)}>
-                      Send Invitation
-                    </Button>
-                    <Button variant="secondary" size="sm" icon={Bookmark} onClick={handleShortlist}>
-                      Shortlist Player
-                    </Button>
-                  </div>
-                )}
               </div>
             </div>
 
-            {athlete.bio && (
-              <p className="relative z-10 text-sm text-white/75 leading-relaxed mt-5 max-w-xl line-clamp-3">
-                {athlete.bio}
-              </p>
+            {isStaff && (
+              <div className="flex flex-wrap gap-2.5 shrink-0">
+                <Button variant="accent" size="sm" icon={Send} onClick={() => setInviteOpen(true)}>
+                  Send Invitation
+                </Button>
+                <Button variant="secondary" size="sm" icon={Bookmark} onClick={handleShortlist}>
+                  Shortlist
+                </Button>
+              </div>
             )}
-
-            {/* Overlaid Frosted 4-Metric Strip */}
-            <div className="relative z-10 mt-6 rounded-[22px] bg-white/[0.08] backdrop-blur-xl border border-white/[0.14] px-4 sm:px-5 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {[
-                { label: 'Sports', value: sports.length, dot: '#E86A2C' },
-                { label: 'Achievements', value: achievements.length, dot: '#F08C58' },
-                { label: 'Media Files', value: media.length, dot: '#38BDF8' },
-                {
-                  label: 'Experience',
-                  value: athlete.experience_years != null ? `${athlete.experience_years}y` : '—',
-                  dot: '#F8FAFC',
-                },
-              ].map((m) => (
-                <div key={m.label}>
-                  <p className="text-xl sm:text-2xl font-extrabold text-white font-display leading-none">
-                    {m.value}
-                  </p>
-                  <div className="flex items-center gap-1.5 mt-1.5">
-                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: m.dot }} />
-                    <span className="text-[11px] text-white/65">{m.label}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
 
-          {/* Right 5 Cols: Stacked Glass Analytics Cards */}
-          <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="rounded-[26px] bg-white/[0.04] border border-white/[0.10] backdrop-blur-xl p-5 flex-1">
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-white">Career Timeline</span>
-                  <Zap className="w-3.5 h-3.5 text-[#E86A2C]" />
-                </div>
-                <Badge tone="orange">Verified Data</Badge>
-              </div>
-              <SmoothLineChart
-                labels={achSeries.labels}
-                primarySeries={achSeries.values}
-                secondarySeries={mediaSeries.values}
-                primaryColor="#E86A2C"
-                secondaryColor="#F8FAFC"
-              />
-              <div className="flex items-center gap-4 text-[11px] text-white/55 mt-1">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#E86A2C]" /> Achievements
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-white/80" /> Media Uploads
-                </span>
-              </div>
-            </div>
+          {athlete.bio && (
+            <p className="relative z-10 text-sm text-white/80 leading-relaxed mt-5 max-w-2xl">
+              {athlete.bio}
+            </p>
+          )}
 
-            <div className="rounded-[26px] bg-white/[0.04] border border-white/[0.10] backdrop-blur-xl p-5 grid grid-cols-2 gap-4 items-center">
-              <div className="space-y-2">
-                <p className="text-xs font-medium text-white/70">Player Attributes</p>
-                <div className="space-y-1.5 text-xs text-white/85">
-                  <p className="flex items-center gap-2">
-                    <Shield className="w-3.5 h-3.5 text-[#E86A2C]" />
-                    Age Group: <strong>{athlete.age_group || '—'}</strong>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Ruler className="w-3.5 h-3.5 text-[#E86A2C]" />
-                    Height: <strong>{athlete.height_cm ? `${athlete.height_cm} cm` : '—'}</strong>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Clock className="w-3.5 h-3.5 text-[#E86A2C]" />
-                    Skill: <strong className="capitalize">{primarySport?.skill_level || '—'}</strong>
-                  </p>
-                </div>
-              </div>
-              <div className="rounded-[20px] bg-black/30 border border-white/10 p-4 text-center">
-                <Trophy className="w-6 h-6 text-[#E86A2C] mx-auto mb-1.5" />
-                <p className="text-sm font-bold text-white">{primarySport?.sport_name || 'Multi-Sport'}</p>
-                <p className="text-[11px] text-white/55 mt-0.5">{primarySport?.position || 'Versatile'}</p>
-              </div>
-            </div>
+          {/* Quick Attribute Pills */}
+          <div className="relative z-10 mt-6 flex flex-wrap items-center gap-2.5 text-xs text-white/85">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15">
+              <Shield className="w-3.5 h-3.5 text-[#60A5FA]" />
+              Age Group: <strong className="text-white">{athlete.age_group || '—'}</strong>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15">
+              <Ruler className="w-3.5 h-3.5 text-[#60A5FA]" />
+              Height: <strong className="text-white">{athlete.height_cm ? `${athlete.height_cm} cm` : '—'}</strong>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15">
+              <Clock className="w-3.5 h-3.5 text-[#60A5FA]" />
+              Skill: <strong className="text-white capitalize">{primarySport?.skill_level || '—'}</strong>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15">
+              <Trophy className="w-3.5 h-3.5 text-[#60A5FA]" />
+              Experience:{' '}
+              <strong className="text-white">
+                {athlete.experience_years != null ? `${athlete.experience_years} yrs` : '—'}
+              </strong>
+            </span>
           </div>
         </div>
+
+        {/* Reference 4-Column Dark Glass Bento Telemetry Grid */}
+        {(() => {
+          const filledSignals = [
+            Boolean(athlete.bio),
+            Boolean(avatarUrl),
+            Boolean(athlete.age_group),
+            Boolean(athlete.height_cm),
+            sports.length > 0,
+            achievements.length > 0,
+            media.length > 0,
+            athlete.experience_years != null,
+          ].filter(Boolean).length;
+          const profileScore = Math.round((filledSignals / 8) * 100);
+
+          return (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div className="lg:col-span-9 flex flex-col gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  <ActivityMatrixCard
+                    icon={Trophy}
+                    title="Sports Activity"
+                    caption="Verified"
+                    value={sports.length}
+                    unit="Registered Sports"
+                    rows={[
+                      { label: 'Sports', count: sports.length, color: 'primary' },
+                      { label: 'Awards', count: achievements.length, color: 'light' },
+                      { label: 'Media', count: media.length, color: 'primary' },
+                    ]}
+                  />
+                  <DualCurveMiniCard
+                    icon={Award}
+                    title="Career Timeline"
+                    caption="Last 6 months"
+                    value={achievements.length}
+                    unit="Public Achievements"
+                    primarySeries={achSeries.values}
+                    secondarySeries={mediaSeries.values}
+                    labels={achSeries.labels}
+                  />
+                  <CapsuleBarCard
+                    icon={Film}
+                    title="Highlights"
+                    caption="Media & awards"
+                    value={media.length}
+                    unit="Uploaded Media Files"
+                    bars={[
+                      { label: 'Sprt', value: sports.length, accent: true },
+                      { label: 'Awrd', value: achievements.length, accent: true },
+                      { label: 'Med', value: media.length, accent: true },
+                      { label: 'Exp', value: athlete.experience_years || 0 },
+                      { label: 'Ver', value: 1 },
+                      { label: 'Pub', value: 1 },
+                    ]}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 flex-1">
+                  <MultiWaveScoreCard
+                    title="Profile Strength"
+                    score={`${profileScore}%`}
+                    statusLabel={primarySport?.skill_level || 'Verified Athlete'}
+                    statusSub="Derived from verified public attributes"
+                    leftLabel="Sports"
+                    leftValue={sports.length}
+                    rightLabel="Media Files"
+                    rightValue={media.length}
+                  />
+                  <SpectrumActivityCard
+                    title="Evidence Spectrum"
+                    score={achievements.length + media.length}
+                    statusLabel="Verified Records"
+                    statusSub="Tournament awards & highlight uploads"
+                    leftLabel="Achievements"
+                    leftValue={achievements.length}
+                    rightLabel="Experience"
+                    rightValue={athlete.experience_years != null ? `${athlete.experience_years}y` : '—'}
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-3">
+                <RadialGaugeCard
+                  percent={profileScore}
+                  label="Portfolio"
+                  headline="Profile Completeness"
+                  subline={primarySport ? `${primarySport.sport_name} · Verified` : 'Verified FIELDLOG Athlete'}
+                  image={avatarUrl || arenaHeroRed}
+                />
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Sports Breakdown Strip */}
         {sports.length > 0 && (
           <div className="rounded-[26px] bg-white/[0.04] border border-white/[0.09] p-5">
             <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-4">
-              <Trophy className="w-4 h-4 text-[#E86A2C]" /> Sports &amp; Disciplines
+              <Trophy className="w-4 h-4 text-[#2563EB]" /> Sports &amp; Disciplines
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {sports.map((s) => (
@@ -327,7 +376,7 @@ export function PublicAthleteProfilePage() {
         {/* Prominent Photo & Video Gallery */}
         <div className="rounded-[26px] bg-white/[0.04] border border-white/[0.09] p-5 sm:p-6">
           <h2 className="text-base font-bold text-white flex items-center gap-2 mb-4">
-            <Film className="w-5 h-5 text-[#E86A2C]" /> Performance Photo &amp; Video Gallery
+            <Film className="w-5 h-5 text-[#2563EB]" /> Performance Photo &amp; Video Gallery
           </h2>
           {media.length === 0 ? (
             <p className="text-sm text-white/55">No approved public photos or videos uploaded yet.</p>
@@ -349,7 +398,7 @@ export function PublicAthleteProfilePage() {
         {/* Achievements Activity Rows */}
         <div className="rounded-[26px] bg-white/[0.04] border border-white/[0.09] p-5 sm:p-6">
           <h2 className="text-base font-bold text-white flex items-center gap-2 mb-4">
-            <Award className="w-5 h-5 text-[#E86A2C]" /> Achievements &amp; Competition History
+            <Award className="w-5 h-5 text-[#2563EB]" /> Achievements &amp; Competition History
           </h2>
           {achievements.length === 0 ? (
             <p className="text-sm text-white/55">No public achievements added yet.</p>
@@ -361,8 +410,8 @@ export function PublicAthleteProfilePage() {
                   className="rounded-[20px] bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.08] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
-                    <div className="w-11 h-11 rounded-2xl bg-[#E86A2C]/14 border border-[#E86A2C]/35 flex items-center justify-center shrink-0">
-                      <Award className="w-5 h-5 text-[#E86A2C]" />
+                    <div className="w-11 h-11 rounded-2xl bg-[#2563EB]/14 border border-[#2563EB]/35 flex items-center justify-center shrink-0">
+                      <Award className="w-5 h-5 text-[#2563EB]" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -374,10 +423,9 @@ export function PublicAthleteProfilePage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-4 shrink-0 text-xs text-white/55">
-                    <MiniSparkline values={[1, 2, 1, 3, 2]} color="#E86A2C" />
                     <span>{formatDate(ach.achieved_on)}</span>
                     {ach.supporting_url && (
-                      <a href={ach.supporting_url} target="_blank" rel="noreferrer" className="text-[#E86A2C] hover:text-white inline-flex items-center gap-1">
+                      <a href={ach.supporting_url} target="_blank" rel="noreferrer" className="text-[#2563EB] hover:text-white inline-flex items-center gap-1">
                         Proof <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}

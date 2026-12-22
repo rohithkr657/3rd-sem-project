@@ -26,7 +26,7 @@ const HERO_PILLS = [
   { label: 'Athlete Profiles', to: '/register' },
   { label: 'Verified Talent', to: '/discover' },
   { label: 'Coach Scouting', to: '/contact' },
-  { label: 'Trial Invitations', to: '/about' },
+  { label: 'Opportunities', to: '/opportunities' },
   { label: 'Multi-Sport', to: '/sports' },
 ];
 
@@ -48,27 +48,27 @@ export function HomePage() {
   }, []);
 
   return (
-    <div className="bg-[#0D1319] text-white">
+    <div className="bg-transparent text-[var(--fl-text)]">
       {/* ================================================================= */}
       {/* FULL-WIDTH ROUNDED EDITORIAL HERO MATCHING REFERENCE              */}
       {/* ================================================================= */}
       <div className="p-2 sm:p-3.5 lg:p-5">
         <section className="relative min-h-[calc(100svh-1.75rem)] lg:min-h-[calc(100svh-2.5rem)] w-full rounded-[26px] sm:rounded-[34px] overflow-hidden flex flex-col justify-between bg-[#182631] border border-white/12 shadow-[0_32px_90px_rgba(0,0,0,0.55)]">
-          {/* Action Sports Photography with subtle slow zoom */}
+          {/* Action Sports Photography */}
           <img
             src={editorialHero}
             alt="Athletes in dynamic mid-action on a sunlit field"
-            className="absolute inset-0 w-full h-full object-cover object-center animate-hero-zoom"
+            className="absolute inset-0 w-full h-full object-cover object-center"
           />
 
           {/* Balanced editorial contrast overlays */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0D1319]/78 via-[#0D1319]/30 to-[#0D1319]/20"
+            className="absolute inset-0 bg-gradient-to-r from-[#08111E]/78 via-[#08111E]/30 to-[#08111E]/20"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#0D1319]/88 via-transparent to-[#0D1319]/42"
+            className="absolute inset-0 bg-gradient-to-t from-[#08111E]/88 via-transparent to-[#08111E]/42"
           />
 
           {/* Top Row Spacer + Floating Story Preview Card (Top-Right) */}
@@ -76,7 +76,7 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => setStoryOpen(true)}
-              className="hidden sm:flex items-center gap-3 p-2 pr-4 rounded-2xl glass-pill hover:border-[#E86A2C]/60 transition-all cursor-pointer animate-float-gentle group max-w-[300px] text-left"
+              className="hidden sm:flex items-center gap-3 p-2 pr-4 rounded-2xl glass-pill hover:border-[#2563EB]/60 transition-colors cursor-pointer group max-w-[300px] text-left"
             >
               <div className="relative w-20 h-14 rounded-xl overflow-hidden shrink-0">
                 <img
@@ -84,7 +84,7 @@ export function HomePage() {
                   alt="FIELDLOG preview"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-white text-[#0D1319] flex items-center justify-center shadow">
+                <span className="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-white text-[#08111E] flex items-center justify-center shadow">
                   <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
                 </span>
               </div>
@@ -96,30 +96,30 @@ export function HomePage() {
 
           {/* Center Row: Left Editorial Headline & CTAs + Right Floating Pill Cluster */}
           <div className="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
-            <div className="max-w-[520px]">
-              <h1 className="hero-stagger-1 font-display text-3xl sm:text-[42px] lg:text-[50px] font-bold tracking-[-0.03em] leading-[1.08] text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.35)]">
+            <div className="max-w-[580px]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-[-0.035em] leading-[1.02] text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.38)]">
                 Your Sport Talent
                 <br />
                 Deserves an Opportunity.
               </h1>
 
-              <p className="hero-stagger-2 text-sm sm:text-[15px] text-white/85 mt-4 leading-relaxed max-w-[440px] drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
+              <p className="text-sm sm:text-[15px] text-white/88 mt-4 leading-relaxed max-w-[440px] drop-shadow-[0_2px_12px_rgba(0,0,0,0.42)]">
                 Showcase your sporting journey, connect with coaches and scouts, and turn your
                 talent into real opportunities with FIELDLOG.
               </p>
 
               {/* Primary White Pill + Circular Arrow Button + Secondary Join CTA */}
-              <div className="hero-stagger-3 flex flex-wrap items-center gap-3 mt-7">
+              <div className="flex flex-wrap items-center gap-3 mt-7">
                 <Link
                   to="/discover"
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white hover:bg-[#E86A2C] text-[#0D1319] hover:text-white text-sm font-semibold shadow-[0_12px_30px_rgba(0,0,0,0.32)] transition-all duration-200 active:scale-[0.98]"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white hover:bg-[#2563EB] text-[#08111E] hover:text-white text-sm font-semibold shadow-[0_12px_30px_rgba(0,0,0,0.32)] transition-all duration-200 active:scale-[0.98]"
                 >
                   Explore Athletes
                 </Link>
                 <Link
                   to="/discover"
                   aria-label="Go to Discover Athletes"
-                  className="w-11 h-11 rounded-full bg-white hover:bg-[#E86A2C] text-[#0D1319] hover:text-white flex items-center justify-center shadow-[0_10px_26px_rgba(0,0,0,0.3)] transition-all duration-200 group"
+                  className="w-11 h-11 rounded-full bg-white hover:bg-[#2563EB] text-[#08111E] hover:text-white flex items-center justify-center shadow-[0_10px_26px_rgba(0,0,0,0.3)] transition-all duration-200 group"
                 >
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
@@ -133,12 +133,12 @@ export function HomePage() {
             </div>
 
             {/* Right Floating Sport & Feature Tag Cluster */}
-            <div className="flex flex-wrap lg:justify-end gap-2 max-w-[360px] animate-float-delayed">
+            <div className="flex flex-wrap lg:justify-end gap-2 max-w-[360px]">
               {HERO_PILLS.map((pill) => (
                 <Link
                   key={pill.label}
                   to={pill.to}
-                  className="px-4 py-1.5 rounded-full glass-pill hover:bg-white hover:text-[#0D1319] text-xs font-medium text-white/90 transition-all duration-200"
+                  className="px-4 py-1.5 rounded-full glass-pill hover:bg-white hover:text-[#08111E] text-xs font-medium text-white/90 transition-all duration-200"
                 >
                   {pill.label}
                 </Link>
@@ -155,7 +155,7 @@ export function HomePage() {
             </div>
             <p
               aria-hidden="true"
-              className="font-display font-extrabold lowercase text-center text-white/30 leading-[0.72] tracking-[-0.055em] animate-wordmark-drift whitespace-nowrap"
+              className="font-display font-extrabold lowercase text-center text-white/32 leading-[0.72] tracking-[-0.055em] whitespace-nowrap"
               style={{ fontSize: 'clamp(76px, 18.5vw, 230px)' }}
             >
               fieldlog
@@ -178,8 +178,8 @@ export function HomePage() {
             const Icon = item.icon;
             return (
               <div key={item.label} className="flex items-center gap-4 lg:justify-center lg:px-6">
-                <div className="w-11 h-11 rounded-full bg-[#E86A2C]/14 border border-[#E86A2C]/38 flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5 text-[#E86A2C]" />
+                <div className="w-11 h-11 rounded-full bg-[#2563EB]/14 border border-[#2563EB]/38 flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5 text-[#2563EB]" />
                 </div>
                 <div>
                   <p className="text-2xl sm:text-3xl font-extrabold text-white font-display leading-none">
@@ -200,16 +200,16 @@ export function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Link
             to="/register"
-            className="group relative rounded-[28px] overflow-hidden border border-white/12 hover:border-[#E86A2C]/55 min-h-[340px] flex flex-col justify-end p-8 transition-all duration-300"
+            className="group relative rounded-[28px] overflow-hidden border border-white/12 hover:border-[#2563EB]/55 min-h-[340px] flex flex-col justify-end p-8 transition-all duration-300"
           >
             <img
               src={spotlightAthlete}
               alt="Emerging athlete on stadium track"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0D1319] via-[#0D1319]/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#08111E] via-[#08111E]/60 to-transparent" />
             <div className="relative z-10 space-y-2.5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E86A2C]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
                 For Athletes
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white">
@@ -218,7 +218,7 @@ export function HomePage() {
               <p className="text-sm text-white/75 max-w-md">
                 Record multiple sports, achievements, and highlight videos in protected storage.
               </p>
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-[#E86A2C] transition-colors pt-1">
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-[#2563EB] transition-colors pt-1">
                 Start Free Registration <ArrowUpRight className="w-4 h-4" />
               </span>
             </div>
@@ -226,16 +226,16 @@ export function HomePage() {
 
           <Link
             to="/contact"
-            className="group relative rounded-[28px] overflow-hidden border border-white/12 hover:border-[#E86A2C]/55 min-h-[340px] flex flex-col justify-end p-8 transition-all duration-300"
+            className="group relative rounded-[28px] overflow-hidden border border-white/12 hover:border-[#2563EB]/55 min-h-[340px] flex flex-col justify-end p-8 transition-all duration-300"
           >
             <img
               src={spotlightCoach}
               alt="Coach and scout evaluating stadium talent"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0D1319] via-[#0D1319]/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#08111E] via-[#08111E]/60 to-transparent" />
             <div className="relative z-10 space-y-2.5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E86A2C]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
                 For Coaches &amp; Scouts
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white">
@@ -244,7 +244,7 @@ export function HomePage() {
               <p className="text-sm text-white/75 max-w-md">
                 Invite-only scouting workspace with multi-filter discovery and official trial invitations.
               </p>
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-[#E86A2C] transition-colors pt-1">
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-[#2563EB] transition-colors pt-1">
                 Request Staff Access <ArrowUpRight className="w-4 h-4" />
               </span>
             </div>
@@ -258,8 +258,8 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16">
         <div className="max-w-2xl mb-10">
           <div className="flex items-center gap-2.5 mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#E86A2C]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E86A2C]">
+            <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
               How FIELDLOG Works
             </span>
           </div>
@@ -279,8 +279,8 @@ export function HomePage() {
             return (
               <div key={item.step} className="rounded-[24px] glass-panel glass-card-hover p-6">
                 <div className="flex items-center justify-between mb-5">
-                  <div className="w-11 h-11 rounded-2xl bg-[#E86A2C]/14 border border-[#E86A2C]/38 flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-[#E86A2C]" />
+                  <div className="w-11 h-11 rounded-2xl bg-[#2563EB]/14 border border-[#2563EB]/38 flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-[#2563EB]" />
                   </div>
                   <span className="text-xs font-bold tracking-widest text-white/30 font-display">{item.step}</span>
                 </div>
@@ -299,12 +299,12 @@ export function HomePage() {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10">
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E86A2C] mb-1">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB] mb-1">
                 Multi-Sport Ecosystem
               </p>
               <h2 className="text-3xl font-bold text-white">Explore Sports</h2>
             </div>
-            <Link to="/sports" className="text-sm font-semibold text-white hover:text-[#E86A2C] transition-colors whitespace-nowrap">
+            <Link to="/sports" className="text-sm font-semibold text-white hover:text-[#2563EB] transition-colors whitespace-nowrap">
               View all sports →
             </Link>
           </div>
@@ -315,7 +315,7 @@ export function HomePage() {
                 to={`/discover?sport=${sport.id}`}
                 className="rounded-[22px] glass-panel glass-card-hover p-5 group"
               >
-                <p className="font-bold text-white group-hover:text-[#E86A2C] transition-colors">
+                <p className="font-bold text-white group-hover:text-[#2563EB] transition-colors">
                   {sport.name}
                 </p>
                 <p className="text-xs text-white/60 mt-1.5 line-clamp-2 leading-relaxed">
@@ -333,12 +333,12 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12">
         <div className="flex items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E86A2C] mb-1">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB] mb-1">
               Verified Directory
             </p>
             <h2 className="text-3xl font-bold text-white">Recently Verified Athletes</h2>
           </div>
-          <Link to="/discover" className="text-sm font-semibold text-white hover:text-[#E86A2C] transition-colors whitespace-nowrap">
+          <Link to="/discover" className="text-sm font-semibold text-white hover:text-[#2563EB] transition-colors whitespace-nowrap">
             Open directory →
           </Link>
         </div>
@@ -358,18 +358,18 @@ export function HomePage() {
                     {avatarUrl ? (
                       <img src={avatarUrl} alt={athlete.full_name} className="w-14 h-14 rounded-2xl object-cover border border-white/15" />
                     ) : (
-                      <div className="w-14 h-14 rounded-2xl bg-[#E86A2C]/20 border border-[#E86A2C]/40 flex items-center justify-center font-bold text-white">
+                      <div className="w-14 h-14 rounded-2xl bg-[#2563EB]/20 border border-[#2563EB]/40 flex items-center justify-center font-bold text-white">
                         {getInitials(athlete.full_name)}
                       </div>
                     )}
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <h3 className="font-bold text-white truncate">{athlete.full_name}</h3>
-                        <BadgeCheck className="w-4 h-4 text-[#E86A2C] shrink-0" />
+                        <BadgeCheck className="w-4 h-4 text-[#2563EB] shrink-0" />
                       </div>
                       <p className="text-xs text-white/60 truncate">{formatLocation(athlete.city, athlete.district, athlete.state)}</p>
                       {primarySport && (
-                        <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#E86A2C]/18 text-[#FDBA94] text-[11px] font-medium">
+                        <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#2563EB]/18 text-[#93C5FD] text-[11px] font-medium">
                           {primarySport.sport_name}
                         </span>
                       )}
@@ -384,8 +384,8 @@ export function HomePage() {
           </div>
         ) : (
           <div className="rounded-[28px] glass-panel text-center py-14 px-6">
-            <div className="w-14 h-14 rounded-full bg-[#E86A2C]/14 border border-[#E86A2C]/38 flex items-center justify-center mx-auto mb-4">
-              <Search className="w-6 h-6 text-[#E86A2C]" />
+            <div className="w-14 h-14 rounded-full bg-[#2563EB]/14 border border-[#2563EB]/38 flex items-center justify-center mx-auto mb-4">
+              <Search className="w-6 h-6 text-[#2563EB]" />
             </div>
             <h3 className="text-xl font-bold text-white">Verified athletes appear here once approved</h3>
             <p className="text-sm text-white/60 mt-2 max-w-lg mx-auto">
@@ -395,7 +395,7 @@ export function HomePage() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 to="/register"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#E86A2C] text-[#0D1319] hover:text-white text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#2563EB] text-[#08111E] hover:text-white text-sm font-semibold transition-colors"
               >
                 Join FIELDLOG <ArrowRight className="w-4 h-4" />
               </Link>
@@ -412,9 +412,9 @@ export function HomePage() {
 
       {/* Final CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-8">
-        <div className="rounded-[32px] glass-panel p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 border-[#E86A2C]/25">
+        <div className="rounded-[32px] glass-panel p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 border-[#2563EB]/25">
           <div className="max-w-xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E86A2C] mb-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB] mb-2">
               Begin Your Journey
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-white leading-tight">
@@ -428,7 +428,7 @@ export function HomePage() {
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               to="/register"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-[#E86A2C] text-[#0D1319] hover:text-white text-sm font-semibold transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-[#2563EB] text-[#08111E] hover:text-white text-sm font-semibold transition-all"
             >
               Join FIELDLOG <ArrowRight className="w-4 h-4" />
             </Link>
@@ -468,7 +468,7 @@ export function HomePage() {
             <Link
               to="/register"
               onClick={() => setStoryOpen(false)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#E86A2C] text-[#0D1319] hover:text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#2563EB] text-[#08111E] hover:text-white text-xs font-semibold transition-colors"
             >
               Join FIELDLOG <ArrowRight className="w-3.5 h-3.5" />
             </Link>

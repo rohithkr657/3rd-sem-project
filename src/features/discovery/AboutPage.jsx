@@ -8,7 +8,7 @@ export function AboutPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
       <div className="space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#E86A2C]">About FIELDLOG</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">About FIELDLOG</p>
         <h1 className="text-3xl sm:text-5xl font-bold text-[#F8FAFC]">
           Bridging Grassroots Talent and Real Opportunity
         </h1>
@@ -22,7 +22,7 @@ export function AboutPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <Card>
-          <Target className="w-6 h-6 text-[#E86A2C] mb-3" />
+          <Target className="w-6 h-6 text-[#2563EB] mb-3" />
           <h3 className="text-lg font-semibold text-white">Focused Purpose</h3>
           <p className="text-sm text-[#A5B8C8] mt-2 leading-relaxed">
             FIELDLOG is intentionally built around athlete profiles, multi-sport tracking,
@@ -31,7 +31,7 @@ export function AboutPage() {
           </p>
         </Card>
         <Card>
-          <ShieldCheck className="w-6 h-6 text-[#E86A2C] mb-3" />
+          <ShieldCheck className="w-6 h-6 text-[#2563EB] mb-3" />
           <h3 className="text-lg font-semibold text-white">Verification First</h3>
           <p className="text-sm text-[#A5B8C8] mt-2 leading-relaxed">
             Every athlete profile starts as a private draft. Only after an administrator reviews
@@ -40,7 +40,7 @@ export function AboutPage() {
           </p>
         </Card>
         <Card>
-          <Lock className="w-6 h-6 text-[#E86A2C] mb-3" />
+          <Lock className="w-6 h-6 text-[#2563EB] mb-3" />
           <h3 className="text-lg font-semibold text-white">Privacy by Design</h3>
           <p className="text-sm text-[#A5B8C8] mt-2 leading-relaxed">
             Email addresses, phone numbers, and exact dates of birth are strictly protected by
@@ -48,7 +48,7 @@ export function AboutPage() {
           </p>
         </Card>
         <Card>
-          <Users className="w-6 h-6 text-[#E86A2C] mb-3" />
+          <Users className="w-6 h-6 text-[#2563EB] mb-3" />
           <h3 className="text-lg font-semibold text-white">Invite-Only Staff</h3>
           <p className="text-sm text-[#A5B8C8] mt-2 leading-relaxed">
             Public signup is strictly restricted to athletes. Coach and scout accounts are created

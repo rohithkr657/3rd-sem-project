@@ -100,9 +100,9 @@ export function MediaPreview({ item, className = 'w-full h-48', allowDownload = 
   if (error || !url) {
     return (
       <div
-        className={`${className} rounded-2xl bg-[#0D1319] border border-[#E86A2C]/35 flex flex-col items-center justify-center gap-2 p-4 text-center`}
+        className={`${className} rounded-2xl bg-[#08111E] border border-[#2563EB]/35 flex flex-col items-center justify-center gap-2 p-4 text-center`}
       >
-        <AlertCircle className="w-5 h-5 text-[#E86A2C]" />
+        <AlertCircle className="w-5 h-5 text-[#2563EB]" />
         <p className="text-xs text-white/75 leading-snug max-w-[220px]">
           {error || 'Preview unavailable or link expired.'}
         </p>
@@ -118,7 +118,7 @@ export function MediaPreview({ item, className = 'w-full h-48', allowDownload = 
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#E86A2C]/20 hover:bg-[#E86A2C]/35 text-[11px] text-white cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#2563EB]/20 hover:bg-[#2563EB]/35 text-[11px] text-white cursor-pointer transition-colors"
             >
               <Download className="w-3 h-3" /> Download
             </button>
@@ -165,7 +165,7 @@ export function MediaPreview({ item, className = 'w-full h-48', allowDownload = 
             type="button"
             onClick={() => setLightboxOpen(true)}
             title="Full-screen preview"
-            className="w-8 h-8 rounded-full bg-[#0D1319]/80 hover:bg-[#E86A2C] border border-white/20 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-colors"
+            className="w-8 h-8 rounded-full bg-[#08111E]/80 hover:bg-[#2563EB] border border-white/20 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-colors"
           >
             <Maximize2 className="w-3.5 h-3.5" />
           </button>
@@ -175,7 +175,7 @@ export function MediaPreview({ item, className = 'w-full h-48', allowDownload = 
               onClick={handleDownload}
               disabled={downloading}
               title="Download file"
-              className="w-8 h-8 rounded-full bg-[#0D1319]/80 hover:bg-[#E86A2C] border border-white/20 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-colors disabled:opacity-50"
+              className="w-8 h-8 rounded-full bg-[#08111E]/80 hover:bg-[#2563EB] border border-white/20 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-colors disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
             </button>
@@ -212,7 +212,7 @@ export function MediaPreview({ item, className = 'w-full h-48', allowDownload = 
                       type="button"
                       onClick={handleDownload}
                       disabled={downloading}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#E86A2C] text-[#0D1319] hover:text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#2563EB] text-[#08111E] hover:text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
                     >
                       <Download className="w-3.5 h-3.5" />
                       {downloading ? 'Preparing…' : 'Download'}

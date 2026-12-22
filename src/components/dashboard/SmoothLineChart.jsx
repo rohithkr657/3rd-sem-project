@@ -18,7 +18,7 @@ export function SmoothLineChart({
   primarySeries = [],
   secondarySeries = [],
   height = 148,
-  primaryColor = '#E86A2C',
+  primaryColor = '#2563EB',
   secondaryColor = '#F4F8FB',
 }) {
   const width = 380;
@@ -150,7 +150,7 @@ export function SmoothLineChart({
   );
 }
 
-export function MiniSparkline({ values = [], color = '#E86A2C' }) {
+export function MiniSparkline({ values = [], color = '#2563EB' }) {
   const safe = values.length >= 2 ? values : [0, 1, 0, 2, 1, values[0] || 0];
   const max = Math.max(...safe, 1);
   const w = 68;

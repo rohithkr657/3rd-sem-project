@@ -1,15 +1,15 @@
 import React from 'react';
 
 const TONES = {
-  orange: 'bg-[#E86A2C]/18 text-[#FDBA94] border-[#E86A2C]/40',
-  red: 'bg-[#E86A2C]/18 text-[#FDBA94] border-[#E86A2C]/40',
-  lime: 'bg-[#E86A2C]/18 text-[#FDBA94] border-[#E86A2C]/40',
-  blue: 'bg-[#7A97A6]/20 text-[#D4E3EB] border-[#7A97A6]/35',
-  cyan: 'bg-[#7A97A6]/20 text-[#D4E3EB] border-[#7A97A6]/35',
+  orange: 'bg-[#2563EB]/18 text-[#93C5FD] border-[#2563EB]/40',
+  red: 'bg-[#2563EB]/18 text-[#93C5FD] border-[#2563EB]/40',
+  lime: 'bg-[#2563EB]/18 text-[#93C5FD] border-[#2563EB]/40',
+  blue: 'bg-[#7A97B8]/20 text-[#D4E3EB] border-[#7A97B8]/35',
+  cyan: 'bg-[#7A97B8]/20 text-[#D4E3EB] border-[#7A97B8]/35',
   green: 'bg-white/[0.12] text-white border-white/25',
   amber: 'bg-amber-400/15 text-amber-200 border-amber-400/35',
   slate: 'bg-white/[0.08] text-white/85 border-white/16',
-  violet: 'bg-[#7A97A6]/18 text-white/85 border-white/20',
+  violet: 'bg-[#7A97B8]/18 text-white/85 border-white/20',
 };
 
 export function Badge({ children, tone = 'slate', className = '' }) {

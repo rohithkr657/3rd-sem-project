@@ -90,7 +90,7 @@ export function AcceptInvitePage() {
       <Card>
         {done ? (
           <div className="text-center py-6 space-y-4">
-            <CheckCircle2 className="w-12 h-12 text-[#E86A2C] mx-auto" />
+            <CheckCircle2 className="w-12 h-12 text-[#2563EB] mx-auto" />
             <h2 className="text-xl font-semibold text-white">Account Activated</h2>
             <p className="text-sm text-[#A5B8C8]">
               Your invited <strong>{invite?.role}</strong> account is ready. You can now log in.

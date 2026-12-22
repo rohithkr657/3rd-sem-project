@@ -47,7 +47,7 @@ export function ContactPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="mb-10 max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#E86A2C] mb-2">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB] mb-2">
           Contact &amp; Inquiries
         </p>
         <h1 className="text-3xl sm:text-4xl font-bold text-[#F8FAFC]">Get in Touch with FIELDLOG</h1>
@@ -60,7 +60,7 @@ export function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="space-y-4">
           <Card>
-            <Mail className="w-5 h-5 text-[#E86A2C] mb-2.5" />
+            <Mail className="w-5 h-5 text-[#2563EB] mb-2.5" />
             <h3 className="font-semibold text-white">Direct Storage</h3>
             <p className="text-xs text-[#A5B8C8] mt-1 leading-relaxed">
               Every valid submission is securely recorded in the FIELDLOG database and reviewed by
@@ -68,7 +68,7 @@ export function ContactPage() {
             </p>
           </Card>
           <Card>
-            <ShieldCheck className="w-5 h-5 text-[#E86A2C] mb-2.5" />
+            <ShieldCheck className="w-5 h-5 text-[#2563EB] mb-2.5" />
             <h3 className="font-semibold text-white">Coach / Scout Access</h3>
             <p className="text-xs text-[#A5B8C8] mt-1 leading-relaxed">
               Choose <strong>Coach / Scout Access</strong> as your inquiry category and include your
@@ -76,7 +76,7 @@ export function ContactPage() {
             </p>
           </Card>
           <Card>
-            <MessageSquare className="w-5 h-5 text-[#E86A2C] mb-2.5" />
+            <MessageSquare className="w-5 h-5 text-[#2563EB] mb-2.5" />
             <h3 className="font-semibold text-white">Verification Support</h3>
             <p className="text-xs text-[#A5B8C8] mt-1 leading-relaxed">
               Athletes seeking help with verification requirements or profile privacy can reach out

@@ -16,6 +16,9 @@ import {
   Zap,
   ShieldCheck,
   ArrowUpRight,
+  Flag,
+  Send,
+  RefreshCw,
 } from 'lucide-react';
 import heroStadium from '../../assets/hero-stadium.jpg';
 import { useAuth } from '../../hooks/useAuth';
@@ -29,8 +32,11 @@ import {
   adminUpdateInquiry,
   adminListStaffInvitations,
   adminCreateStaffInvitation,
+  adminResendStaffInvitation,
   adminRevokeStaffInvitation,
   adminListAuditLogs,
+  adminListSafetyReports,
+  adminResolveSafetyReport,
 } from '../../services/adminService';
 import { listSports, createSport, updateSport } from '../../services/sportsService';
 import { DashboardShell } from '../../components/dashboard/DashboardShell';
@@ -65,6 +71,7 @@ export function AdminDashboard() {
   const [staffInvites, setStaffInvites] = useState([]);
   const [sports, setSports] = useState([]);
   const [auditLogs, setAuditLogs] = useState([]);
+  const [safetyReports, setSafetyReports] = useState([]);
 
   const [rejectTarget, setRejectTarget] = useState(null);
   const [rejectReason, setRejectReason] = useState('');
@@ -78,7 +85,7 @@ export function AdminDashboard() {
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [a, u, m, inq, si, sp, logs] = await Promise.all([
+      const [a, u, m, inq, si, sp, logs, reps] = await Promise.all([
         adminListAthletes(),
         adminListUsers(),
         adminListMedia(),
@@ -86,6 +93,7 @@ export function AdminDashboard() {
         adminListStaffInvitations(),
         listSports({ includeInactive: true }),
         adminListAuditLogs(),
+        adminListSafetyReports(),
       ]);
       setAthletes(a);
       setUsers(u);
@@ -94,6 +102,7 @@ export function AdminDashboard() {
       setStaffInvites(si);
       setSports(sp);
       setAuditLogs(logs);
+      setSafetyReports(reps);
     } catch (err) {
       setFeedback({ type: 'error', text: getFriendlyError(err) });
     } finally {
@@ -150,7 +159,37 @@ export function AdminDashboard() {
       setCreatedInviteLink(res.inviteLink);
       setInviteForm({ email: '', fullName: '', role: 'coach', organizationName: '' });
       await loadAll();
-      notify('success', `Staff invitation created${res.viaEdgeFunction ? ' via Edge Function' : ''}.`);
+      if (res.emailSent) {
+        notify('success', `Invitation email sent to ${res.invitation.email} via ${res.emailProvider}.`);
+      } else {
+        notify(
+          'error',
+          `Invitation saved, but email delivery failed: ${res.emailError || 'Unknown provider error'}. You can copy the one-time link below or click Resend.`
+        );
+      }
+    } catch (err) {
+      notify('error', getFriendlyError(err));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleResendInvite = async (id) => {
+    setSubmitting(true);
+    setFeedback(null);
+    setCreatedInviteLink('');
+    try {
+      const res = await adminResendStaffInvitation(id);
+      setCreatedInviteLink(res.inviteLink);
+      await loadAll();
+      if (res.emailSent) {
+        notify('success', `Invitation resent to ${res.invitation.email} via ${res.emailProvider}.`);
+      } else {
+        notify(
+          'error',
+          `Resend token updated, but email delivery failed: ${res.emailError || 'Unknown provider error'}.`
+        );
+      }
     } catch (err) {
       notify('error', getFriendlyError(err));
     } finally {
@@ -222,10 +261,21 @@ export function AdminDashboard() {
     }
   };
 
+  const handleResolveReport = async (id, status) => {
+    try {
+      await adminResolveSafetyReport({ id, status, adminUserId: user.id });
+      await loadAll();
+      notify('success', `Safety report marked as ${status}.`);
+    } catch (err) {
+      notify('error', getFriendlyError(err));
+    }
+  };
+
   const pendingAthletes = athletes.filter((a) => a.verification_status === 'pending');
   const verifiedAthletes = athletes.filter((a) => a.verification_status === 'verified');
   const staffCount = users.filter((u) => ['coach', 'scout'].includes(u.role)).length;
   const newInquiries = inquiries.filter((i) => i.status === 'new');
+  const openReports = safetyReports.filter((r) => r.status === 'open');
 
   // Real monthly analytics computed from Supabase timestamps
   const userSeries = buildMonthlySeries(users, 'created_at', 6);
@@ -247,6 +297,7 @@ export function AdminDashboard() {
     { id: 'inquiries', label: 'Inquiries', icon: MessageSquare, count: newInquiries.length },
     { id: 'media', label: 'Media Moderation', icon: Film, count: media.length },
     { id: 'sports', label: 'Sports', icon: Trophy, count: sports.length },
+    { id: 'reports', label: 'Safety Reports', icon: Flag, count: openReports.length },
     { id: 'audit', label: 'Audit Logs', icon: ClipboardList },
   ];
 
@@ -289,10 +340,10 @@ export function AdminDashboard() {
                     image={heroStadium}
                     onStatsArrowClick={() => setTab('users')}
                     stats={[
-                      { label: 'Users', value: users.length, dotColor: '#38BDF8', progress: Math.min(100, Math.max(15, users.length * 10)) },
-                      { label: 'Verified', value: verifiedAthletes.length, dotColor: '#E86A2C', progress: Math.min(100, Math.max(12, verifiedAthletes.length * 20)) },
-                      { label: 'Staff', value: staffCount, dotColor: '#F472B6', progress: Math.min(100, Math.max(12, staffCount * 20)) },
-                      { label: 'Inquiries', value: newInquiries.length, dotColor: '#F08C58', progress: Math.min(100, Math.max(12, inquiries.length * 15)) },
+                      { label: 'Users', value: users.length, dotColor: '#7A97B8', progress: Math.min(100, Math.max(15, users.length * 10)) },
+                      { label: 'Verified', value: verifiedAthletes.length, dotColor: '#2563EB', progress: Math.min(100, Math.max(12, verifiedAthletes.length * 20)) },
+                      { label: 'Staff', value: staffCount, dotColor: '#F5F7F9', progress: Math.min(100, Math.max(12, staffCount * 20)) },
+                      { label: 'Inquiries', value: newInquiries.length, dotColor: '#60A5FA', progress: Math.min(100, Math.max(12, inquiries.length * 15)) },
                     ]}
                   />
                 </div>
@@ -303,7 +354,7 @@ export function AdminDashboard() {
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-white">Platform Growth</span>
-                        <Zap className="w-3.5 h-3.5 text-[#E86A2C]" />
+                        <Zap className="w-3.5 h-3.5 text-[#2563EB]" />
                       </div>
                       <Badge tone="orange">Live DB</Badge>
                     </div>
@@ -311,12 +362,12 @@ export function AdminDashboard() {
                       labels={userSeries.labels}
                       primarySeries={userSeries.values}
                       secondarySeries={inquirySeries.values}
-                      primaryColor="#E86A2C"
+                      primaryColor="#2563EB"
                       secondaryColor="#F4F8FB"
                     />
                     <div className="flex items-center gap-4 text-[11px] text-[#A5B8C8] mt-1">
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#E86A2C]" /> Registrations
+                        <span className="w-2 h-2 rounded-full bg-[#2563EB]" /> Registrations
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-white/80" /> Inquiries
@@ -329,8 +380,8 @@ export function AdminDashboard() {
                     <div className="col-span-3 space-y-2">
                       <p className="text-xs font-medium text-white/80">Audit &amp; Moderation</p>
                       <div className="flex items-center gap-2">
-                        <MiniSparkline values={auditSeries.values} color="#E86A2C" />
-                        <span className="text-[11px] text-[#E86A2C] font-semibold">Verified</span>
+                        <MiniSparkline values={auditSeries.values} color="#2563EB" />
+                        <span className="text-[11px] text-[#2563EB] font-semibold">Verified</span>
                       </div>
                       <p className="text-3xl font-extrabold text-[#FFFFFF] font-display leading-none">
                         {media.length} <span className="text-sm font-medium text-white/60">media</span>
@@ -344,14 +395,49 @@ export function AdminDashboard() {
                       onClick={() => setTab('media')}
                       className="col-span-2 rounded-[20px] bg-black/30 hover:bg-black/45 border border-white/10 p-3 flex flex-col items-center justify-center text-center h-full min-h-[112px] transition-colors cursor-pointer"
                     >
-                      <div className="w-11 h-11 rounded-2xl bg-[#E86A2C]/15 border border-[#E86A2C]/35 flex items-center justify-center mb-2">
-                        <ShieldCheck className="w-5 h-5 text-[#E86A2C]" />
+                      <div className="w-11 h-11 rounded-2xl bg-[#2563EB]/15 border border-[#2563EB]/35 flex items-center justify-center mb-2">
+                        <ShieldCheck className="w-5 h-5 text-[#2563EB]" />
                       </div>
                       <span className="text-[11px] font-medium text-white/90">
                         {sports.filter((s) => s.is_active).length} active sports
                       </span>
                     </button>
                   </div>
+                </div>
+              </div>
+
+              {/* Sports Catalog Status Breakdown */}
+              <div className="rounded-[26px] bg-white/[0.05] backdrop-blur-xl border border-white/[0.11] p-5 sm:p-6">
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <h3 className="text-base font-bold text-white">Active Platform Snapshot</h3>
+                  <button
+                    type="button"
+                    onClick={() => setTab('sports')}
+                    className="px-4 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs text-white/85 cursor-pointer"
+                  >
+                    Manage Sports
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  {[
+                    { label: 'Active Sports', value: sports.filter((s) => s.is_active).length, total: Math.max(sports.length, 1) },
+                    { label: 'Verified Athletes', value: verifiedAthletes.length, total: Math.max(athletes.length, 1) },
+                    { label: 'Open Inquiries', value: newInquiries.length, total: Math.max(inquiries.length, 1) },
+                    { label: 'Open Reports', value: openReports.length, total: Math.max(safetyReports.length, 1) },
+                  ].map((item) => (
+                    <div key={item.label} className="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-4 space-y-2">
+                      <div className="flex items-center justify-between text-xs text-white/60">
+                        <span>{item.label}</span>
+                        <span className="font-bold text-white">{item.value}</span>
+                      </div>
+                      <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-[#2563EB] rounded-full transition-all duration-500"
+                          style={{ width: `${Math.min(100, Math.round((item.value / item.total) * 100))}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -363,11 +449,11 @@ export function AdminDashboard() {
                     value={sortFilter}
                     onChange={(e) => setSortFilter(e.target.value)}
                     aria-label="Filter athletes"
-                    className="px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-xs text-white focus:outline-none focus:border-[#E86A2C]/60 cursor-pointer"
+                    className="px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-xs text-white focus:outline-none focus:border-[#2563EB]/60 cursor-pointer"
                   >
-                    <option value="all" className="bg-[#0F161D]">All athletes</option>
-                    <option value="pending" className="bg-[#0F161D]">Pending review</option>
-                    <option value="verified" className="bg-[#0F161D]">Verified only</option>
+                    <option value="all" className="bg-[#0B172A]">All athletes</option>
+                    <option value="pending" className="bg-[#0B172A]">Pending review</option>
+                    <option value="verified" className="bg-[#0B172A]">Verified only</option>
                   </select>
                 </div>
 
@@ -385,7 +471,7 @@ export function AdminDashboard() {
                         className="rounded-[20px] bg-white/[0.06] hover:bg-white/[0.10] border border-white/[0.08] p-3.5 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 transition-all"
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
-                          <div className="w-11 h-11 rounded-2xl bg-[#0F161D]/70 border border-white/10 flex items-center justify-center font-bold text-xs text-[#E86A2C] shrink-0">
+                          <div className="w-11 h-11 rounded-2xl bg-[#0B172A]/70 border border-white/10 flex items-center justify-center font-bold text-xs text-[#2563EB] shrink-0">
                             {a.full_name?.slice(0, 2).toUpperCase() || 'AT'}
                           </div>
                           <div className="min-w-0">
@@ -400,7 +486,7 @@ export function AdminDashboard() {
                           <StatusBadge status={a.verification_status} />
                           <MiniSparkline
                             values={[a.sports_count || 0, a.achievements_count || 0, a.media_count || 0, 1]}
-                            color={a.verification_status === 'verified' ? '#E86A2C' : '#F08C58'}
+                            color={a.verification_status === 'verified' ? '#2563EB' : '#60A5FA'}
                           />
                           <div className="flex items-center gap-1.5">
                             {a.verification_status !== 'verified' && (
@@ -411,7 +497,7 @@ export function AdminDashboard() {
                             <button
                               type="button"
                               onClick={() => setTab('verification')}
-                              className="p-1.5 rounded-full hover:bg-white/10 text-white/60 hover:text-[#E86A2C] cursor-pointer"
+                              className="p-1.5 rounded-full hover:bg-white/10 text-white/60 hover:text-[#2563EB] cursor-pointer"
                               aria-label="Open verification details"
                             >
                               <ArrowUpRight className="w-4 h-4" />
@@ -514,7 +600,7 @@ export function AdminDashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <Card className="h-fit space-y-4">
                 <h3 className="font-semibold text-white flex items-center gap-2">
-                  <UserPlus className="w-4 h-4 text-[#E86A2C]" /> Invite Coach or Scout
+                  <UserPlus className="w-4 h-4 text-[#2563EB]" /> Invite Coach or Scout
                 </h3>
                 <form onSubmit={handleCreateStaffInvite} className="space-y-3.5">
                   <Input label="Full Name" value={inviteForm.fullName} onChange={(e) => setInviteForm({ ...inviteForm, fullName: e.target.value })} />
@@ -524,13 +610,13 @@ export function AdminDashboard() {
                     <option value="scout">Scout</option>
                   </Select>
                   <Input label="Club / Organization" value={inviteForm.organizationName} onChange={(e) => setInviteForm({ ...inviteForm, organizationName: e.target.value })} />
-                  <Button type="submit" loading={submitting} className="w-full" icon={UserPlus}>
-                    Generate Invitation
+                  <Button type="submit" loading={submitting} className="w-full" icon={Send}>
+                    Send Invitation
                   </Button>
                 </form>
                 {createdInviteLink && (
-                  <div className="bg-black/30 border border-[#E86A2C]/40 rounded-2xl p-3 space-y-2">
-                    <p className="text-[11px] uppercase tracking-wider text-[#E86A2C]">One-time invite link</p>
+                  <div className="bg-black/30 border border-[#2563EB]/40 rounded-2xl p-3 space-y-2">
+                    <p className="text-[11px] uppercase tracking-wider text-[#2563EB]">One-time invite link</p>
                     <p className="text-xs text-slate-300 break-all">{createdInviteLink}</p>
                     <Button
                       size="sm"
@@ -557,20 +643,58 @@ export function AdminDashboard() {
                   <div className="space-y-3">
                     {staffInvites.map((inv) => (
                       <div key={inv.id} className="bg-white/[0.05] border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
+                        <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="font-medium text-white">{inv.email}</span>
                             <StatusBadge status={inv.role} />
                             <StatusBadge status={inv.status} />
+                            <Badge
+                              tone={
+                                inv.email_status === 'sent'
+                                  ? 'green'
+                                  : inv.email_status === 'failed'
+                                    ? 'amber'
+                                    : 'slate'
+                              }
+                            >
+                              {inv.email_status === 'sent'
+                                ? 'Email Sent'
+                                : inv.email_status === 'failed'
+                                  ? 'Email Failed'
+                                  : 'Email Not Sent'}
+                            </Badge>
                           </div>
                           <p className="text-xs text-[#7D96AA] mt-1">
                             {inv.organization_name || 'No organization'} · Expires {formatDateTime(inv.expires_at)}
+                            {inv.email_sent_at ? ` · Sent ${formatDateTime(inv.email_sent_at)}` : ''}
                           </p>
+                          {inv.email_error && (
+                            <p className="text-[11px] text-amber-300 mt-1 break-words">
+                              Last delivery error: {inv.email_error}
+                            </p>
+                          )}
                         </div>
                         {inv.status === 'pending' && (
-                          <Button variant="danger" size="sm" icon={Ban} onClick={() => handleRevokeInvite(inv.id)}>
-                            Revoke
-                          </Button>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              icon={RefreshCw}
+                              disabled={submitting}
+                              onClick={() => handleResendInvite(inv.id)}
+                            >
+                              Resend
+                            </Button>
+                            <Button
+                              variant="danger"
+                              size="sm"
+                              icon={Ban}
+                              disabled={submitting}
+                              onClick={() => handleRevokeInvite(inv.id)}
+                            >
+                              Revoke
+                            </Button>
+                          </div>
                         )}
                       </div>
                     ))}
@@ -665,7 +789,7 @@ export function AdminDashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <Card className="h-fit">
                 <h3 className="font-semibold text-white mb-4 flex items-center gap-2">
-                  <Plus className="w-4 h-4 text-[#E86A2C]" /> Add Sport Category
+                  <Plus className="w-4 h-4 text-[#2563EB]" /> Add Sport Category
                 </h3>
                 <form onSubmit={handleCreateSport} className="space-y-3.5">
                   <Input label="Sport Name" required value={sportForm.name} onChange={(e) => setSportForm({ ...sportForm, name: e.target.value })} />
@@ -694,6 +818,42 @@ export function AdminDashboard() {
                 </div>
               </Card>
             </div>
+          )}
+
+          {tab === 'reports' && (
+            <Card>
+              <h3 className="font-semibold text-white mb-4">Safety Reports ({safetyReports.length})</h3>
+              {safetyReports.length === 0 ? (
+                <EmptyState icon={Flag} title="No safety reports submitted" description="Reports filed by users against opportunities or profiles appear here for moderation." />
+              ) : (
+                <div className="space-y-3">
+                  {safetyReports.map((r) => (
+                    <div key={r.id} className="bg-white/[0.05] border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-semibold text-white">{r.target_name || r.target_id}</span>
+                          <Badge tone="orange" className="capitalize">{r.target_type}</Badge>
+                          <StatusBadge status={r.status} />
+                        </div>
+                        <p className="text-xs text-white/75 mt-1">{r.reason}</p>
+                        {r.details && <p className="text-xs text-white/55 mt-1">{r.details}</p>}
+                        <p className="text-[11px] text-white/40 mt-1">{formatDateTime(r.created_at)}</p>
+                      </div>
+                      {r.status === 'open' && (
+                        <div className="flex items-center gap-2 shrink-0">
+                          <Button size="sm" variant="success" onClick={() => handleResolveReport(r.id, 'resolved')}>
+                            Resolve
+                          </Button>
+                          <Button size="sm" variant="secondary" onClick={() => handleResolveReport(r.id, 'dismissed')}>
+                            Dismiss
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Card>
           )}
 
           {tab === 'audit' && (

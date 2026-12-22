@@ -115,10 +115,66 @@ export async function removeAthleteSport(id) {
   if (error) throw error;
 }
 
+export async function setPrimaryAthleteSport(athleteId, rowId) {
+  const { error: clearErr } = await supabase
+    .from('athlete_sports')
+    .update({ is_primary: false })
+    .eq('athlete_id', athleteId);
+  if (clearErr) throw clearErr;
+  const { data, error } = await supabase
+    .from('athlete_sports')
+    .update({ is_primary: true })
+    .eq('id', rowId)
+    .select('*, sports(id, name, slug, icon_name)')
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function updateAthleteSport(id, { position, skillLevel, isPrimary }, athleteId) {
+  if (isPrimary && athleteId) {
+    await supabase.from('athlete_sports').update({ is_primary: false }).eq('athlete_id', athleteId);
+  }
+  const { data, error } = await supabase
+    .from('athlete_sports')
+    .update({
+      position: position?.trim() || null,
+      skill_level: skillLevel || 'beginner',
+      is_primary: Boolean(isPrimary),
+    })
+    .eq('id', id)
+    .select('*, sports(id, name, slug, icon_name)')
+    .single();
+  if (error) throw error;
+  return data;
+}
+
 export async function addAchievement(payload) {
   const { data, error } = await supabase
     .from('achievements')
     .insert(payload)
+    .select('*, sports(id, name)')
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function updateAchievement(id, payload) {
+  const { data, error } = await supabase
+    .from('achievements')
+    .update(payload)
+    .eq('id', id)
+    .select('*, sports(id, name)')
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function toggleAchievementVisibility(id, isPublic) {
+  const { data, error } = await supabase
+    .from('achievements')
+    .update({ is_public: Boolean(isPublic) })
+    .eq('id', id)
     .select('*, sports(id, name)')
     .single();
   if (error) throw error;
