@@ -81,7 +81,7 @@ export function MessagesPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E86A2C] mb-1.5">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2563EB] mb-1.5">
           Secure Direct Inbox
         </p>
         <h1 className="text-3xl font-bold text-white">Messages</h1>
@@ -103,14 +103,14 @@ export function MessagesPage() {
                 onClick={() => setSelectedPeerId(t.peerId)}
                 className={`w-full text-left p-3.5 rounded-2xl transition-all cursor-pointer ${
                   activeThread?.peerId === t.peerId
-                    ? 'bg-white/[0.12] border border-[#E86A2C]/50'
+                    ? 'bg-white/[0.12] border border-[#2563EB]/50'
                     : 'bg-white/[0.03] hover:bg-white/[0.08] border border-transparent'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-white text-sm truncate">{t.peerName}</span>
                   {t.unread > 0 && (
-                    <span className="px-1.5 py-0.5 rounded-full bg-[#E86A2C] text-white text-[10px] font-bold">
+                    <span className="px-1.5 py-0.5 rounded-full bg-[#2563EB] text-white text-[10px] font-bold">
                       {t.unread}
                     </span>
                   )}
@@ -132,7 +132,7 @@ export function MessagesPage() {
                     <div
                       className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${
                         mine
-                          ? 'bg-[#E86A2C] text-white'
+                          ? 'bg-[#2563EB] text-white'
                           : 'bg-white/[0.08] border border-white/10 text-white/90'
                       }`}
                     >
@@ -150,7 +150,7 @@ export function MessagesPage() {
                 placeholder="Write a message..."
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
-                className="flex-1 bg-[#0D1319]/75 border border-white/15 rounded-full px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#E86A2C]"
+                className="flex-1 bg-[#08111E]/75 border border-white/15 rounded-full px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#2563EB]"
               />
               <Button type="submit" loading={sending} icon={Send}>
                 Send

@@ -11,7 +11,7 @@ export function DashboardHeroPanel({
   onStatsArrowClick,
 }) {
   return (
-    <div className="relative rounded-[26px] overflow-hidden border border-white/[0.12] bg-gradient-to-br from-[#16202A]/95 via-[#0F172A]/92 to-[#2A1912]/85 min-h-[340px] flex flex-col justify-between p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+    <div className="relative rounded-[26px] overflow-hidden border border-white/[0.12] bg-gradient-to-br from-[#10213A]/95 via-[#08111E]/92 to-[#0E2750]/85 min-h-[340px] flex flex-col justify-between p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
       {/* Dramatic Right-Aligned Image Blend */}
       {image && (
         <>
@@ -27,7 +27,7 @@ export function DashboardHeroPanel({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0D1319]/94 via-[#0D1319]/55 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08111E]/94 via-[#08111E]/55 to-transparent"
           />
         </>
       )}
@@ -35,7 +35,7 @@ export function DashboardHeroPanel({
       {/* Subtle Warm/Lime Atmospheric Rim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-[#E86A2C]/12 blur-3xl"
+        className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-[#2563EB]/12 blur-3xl"
       />
 
       {/* Top Copy + CTA */}
@@ -52,7 +52,7 @@ export function DashboardHeroPanel({
           <button
             type="button"
             onClick={onCtaClick}
-            className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-white hover:bg-[#E86A2C] text-[#0B0C10] text-sm font-bold shadow-lg transition-all duration-200 cursor-pointer active:scale-[0.98]"
+            className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-white hover:bg-[#2563EB] text-[#08111E] hover:text-white text-sm font-bold shadow-lg transition-all duration-200 cursor-pointer active:scale-[0.98]"
           >
             {ctaLabel}
           </button>
@@ -70,7 +70,7 @@ export function DashboardHeroPanel({
               <div className="flex items-center gap-1.5 mt-1.5">
                 <span
                   className="w-2.5 h-2.5 rounded-full shrink-0"
-                  style={{ backgroundColor: s.dotColor || '#E86A2C' }}
+                  style={{ backgroundColor: s.dotColor || '#2563EB' }}
                 />
                 <span className="text-[11px] text-white/75 truncate">{s.label}</span>
               </div>
@@ -79,7 +79,7 @@ export function DashboardHeroPanel({
                   className="h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${Math.max(12, Math.min(100, s.progress ?? 60))}%`,
-                    backgroundColor: s.dotColor || '#E86A2C',
+                    backgroundColor: s.dotColor || '#2563EB',
                   }}
                 />
               </div>
@@ -91,7 +91,7 @@ export function DashboardHeroPanel({
           type="button"
           onClick={onStatsArrowClick}
           aria-label="View full details"
-          className="hidden sm:flex w-9 h-9 rounded-full bg-[#0F161D] hover:bg-[#E86A2C] text-white hover:text-[#0D1319] items-center justify-center shrink-0 transition-colors cursor-pointer"
+          className="hidden sm:flex w-9 h-9 rounded-full bg-[#0B172A] hover:bg-[#2563EB] text-white hover:text-white items-center justify-center shrink-0 transition-colors cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>

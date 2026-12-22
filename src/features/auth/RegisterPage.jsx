@@ -75,7 +75,7 @@ export function RegisterPage() {
   return (
     <div className="max-w-xl mx-auto px-4 py-12 sm:py-16">
       <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E86A2C]/10 border border-[#E86A2C]/30 text-xs font-medium text-[#E86A2C] mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2563EB]/10 border border-[#2563EB]/30 text-xs font-medium text-[#2563EB] mb-3">
           <ShieldCheck className="w-3.5 h-3.5" /> Public Registration — Athletes Only
         </div>
         <h1 className="text-3xl font-bold text-[#F8FAFC]">Create Your Athlete Profile</h1>
@@ -163,15 +163,15 @@ export function RegisterPage() {
               type="checkbox"
               checked={form.consent}
               onChange={update('consent')}
-              className="mt-0.5 rounded border-slate-600 bg-slate-900 accent-[#E86A2C]"
+              className="mt-0.5 rounded border-slate-600 bg-slate-900 accent-[#2563EB]"
             />
             <span>
               I agree to FIELDLOG&apos;s{' '}
-              <Link to="/terms" className="text-[#E86A2C] hover:underline">
+              <Link to="/terms" className="text-[#2563EB] hover:underline">
                 Terms &amp; Conditions
               </Link>{' '}
               and{' '}
-              <Link to="/privacy" className="text-[#E86A2C] hover:underline">
+              <Link to="/privacy" className="text-[#2563EB] hover:underline">
                 Privacy Policy
               </Link>
               . If I am under 18, I confirm I have parent/guardian permission to create a profile.
@@ -185,7 +185,7 @@ export function RegisterPage() {
 
         <div className="mt-5 pt-4 border-t border-white/10 text-center text-xs text-[#A5B8C8]">
           Already have an account?{' '}
-          <Link to="/login" className="text-[#E86A2C] font-medium hover:underline">
+          <Link to="/login" className="text-[#2563EB] font-medium hover:underline">
             Sign in
           </Link>
         </div>

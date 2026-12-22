@@ -33,7 +33,7 @@ export function ExploreSportsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-2xl mb-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E86A2C] mb-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2563EB] mb-2">
           Sports Catalog
         </p>
         <h1 className="text-3xl sm:text-4xl font-bold text-white">Explore Sports</h1>
@@ -67,18 +67,18 @@ export function ExploreSportsPage() {
                     fallbackLabel={sport.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D1319] via-[#0D1319]/25 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08111E] via-[#08111E]/25 to-transparent" />
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h2 className="text-lg font-bold text-white group-hover:text-[#E86A2C] transition-colors">
+                    <h2 className="text-lg font-bold text-white group-hover:text-[#2563EB] transition-colors">
                       {sport.name}
                     </h2>
                     <p className="text-sm text-white/60 mt-1.5 leading-relaxed line-clamp-2">
                       {sport.description || 'Discover verified local athletes in this discipline.'}
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center text-xs font-semibold text-[#E86A2C]">
+                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center text-xs font-semibold text-[#2563EB]">
                     Browse athletes <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
                   </div>
                 </div>

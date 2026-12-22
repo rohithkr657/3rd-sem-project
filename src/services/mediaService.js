@@ -116,6 +116,28 @@ export async function uploadAthleteMedia({ userId, athleteId, file, mediaType, c
   return data;
 }
 
+export async function updateMediaCaption(mediaId, caption) {
+  const { data, error } = await supabase
+    .from('media')
+    .update({ caption: caption?.trim() || null })
+    .eq('id', mediaId)
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function toggleMediaVisibility(mediaId, isPublic) {
+  const { data, error } = await supabase
+    .from('media')
+    .update({ is_public: Boolean(isPublic) })
+    .eq('id', mediaId)
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
 export async function deleteAthleteMedia(mediaRow) {
   const { error: dbErr } = await supabase.from('media').delete().eq('id', mediaRow.id);
   if (dbErr) throw dbErr;

@@ -81,7 +81,7 @@ export async function adminUpdateInquiry({ id, status, adminNotes, adminUserId }
 export async function adminListStaffInvitations() {
   const { data, error } = await supabase
     .from('staff_invitations')
-    .select('id, email, full_name, role, organization_name, status, expires_at, accepted_at, created_at')
+    .select('id, email, full_name, role, organization_name, status, expires_at, accepted_at, created_at, email_status, email_sent_at, email_error')
     .order('created_at', { ascending: false });
   if (error) throw error;
   return data || [];
@@ -125,97 +125,90 @@ export async function adminResolveSafetyReport({ id, status, adminUserId }) {
   return data;
 }
 
-async function sha256Hex(input) {
-  const buf = new TextEncoder().encode(input);
-  const hash = await crypto.subtle.digest('SHA-256', buf);
-  return Array.from(new Uint8Array(hash))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
 export async function adminCreateStaffInvitation({
   email,
   fullName,
   role,
   organizationName,
   expiresDays = 7,
-  adminUserId,
 }) {
-  // Try Edge Function first (when deployed); fallback to direct admin RLS insert of token hash
-  try {
-    const { data, error } = await supabase.functions.invoke('invite-staff', {
-      body: {
-        action: 'create',
-        email,
-        full_name: fullName,
-        role,
-        organization_name: organizationName,
-        expires_days: expiresDays,
-      },
-    });
-    if (!error && data?.invitation) {
-      return {
-        invitation: data.invitation,
-        inviteLink: `${window.location.origin}${data.invite_path}`,
-        viaEdgeFunction: true,
-      };
-    }
-  } catch {
-    // Fall back to direct RLS insert below
-  }
-
-  const bytes = new Uint8Array(32);
-  crypto.getRandomValues(bytes);
-  const rawToken = Array.from(bytes)
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-  const tokenHash = await sha256Hex(rawToken);
-  const expiresAt = new Date(Date.now() + expiresDays * 24 * 60 * 60 * 1000).toISOString();
-
-  const { data: invitation, error } = await supabase
-    .from('staff_invitations')
-    .insert({
-      email: email.trim().toLowerCase(),
-      full_name: fullName?.trim() || null,
+  const { data, error } = await supabase.functions.invoke('invite-staff', {
+    body: {
+      action: 'create',
+      email,
+      full_name: fullName,
       role,
-      organization_name: organizationName?.trim() || null,
-      token_hash: tokenHash,
-      invited_by: adminUserId,
-      status: 'pending',
-      expires_at: expiresAt,
-    })
-    .select('id, email, full_name, role, organization_name, status, expires_at, created_at')
-    .single();
-  if (error) throw error;
-
-  await supabase.from('admin_audit_logs').insert({
-    actor_user_id: adminUserId,
-    action: 'staff_invitation_created',
-    target_table: 'staff_invitations',
-    target_id: invitation.id,
-    details: { email: invitation.email, role, organization_name: organizationName },
+      organization_name: organizationName,
+      expires_days: expiresDays,
+      site_url: window.location.origin,
+    },
   });
 
+  if (error) {
+    throw new Error(error.message || 'Could not reach invite-staff Edge Function.');
+  }
+  if (data?.error) {
+    throw new Error(data.error);
+  }
+  if (!data?.invitation) {
+    throw new Error('Unexpected response from invitation service.');
+  }
+
   return {
-    invitation,
-    inviteLink: `${window.location.origin}/accept-invite?token=${rawToken}`,
-    viaEdgeFunction: false,
+    invitation: data.invitation,
+    inviteLink: data.invite_url || `${window.location.origin}${data.invite_path}`,
+    emailSent: Boolean(data.email_sent),
+    emailProvider: data.email_provider || 'unknown',
+    emailError: data.email_error || null,
+    viaEdgeFunction: true,
+  };
+}
+
+export async function adminResendStaffInvitation(invitationId) {
+  const { data, error } = await supabase.functions.invoke('invite-staff', {
+    body: {
+      action: 'resend',
+      invitation_id: invitationId,
+      site_url: window.location.origin,
+    },
+  });
+  if (error) {
+    throw new Error(error.message || 'Could not reach invite-staff Edge Function.');
+  }
+  if (data?.error) {
+    throw new Error(data.error);
+  }
+  return {
+    invitation: data.invitation,
+    inviteLink: data.invite_url || `${window.location.origin}${data.invite_path}`,
+    emailSent: Boolean(data.email_sent),
+    emailProvider: data.email_provider || 'unknown',
+    emailError: data.email_error || null,
   };
 }
 
 export async function adminRevokeStaffInvitation(id, adminUserId) {
-  const { error } = await supabase
-    .from('staff_invitations')
-    .update({ status: 'revoked' })
-    .eq('id', id)
-    .eq('status', 'pending');
-  if (error) throw error;
-
-  await supabase.from('admin_audit_logs').insert({
-    actor_user_id: adminUserId,
-    action: 'staff_invitation_revoked',
-    target_table: 'staff_invitations',
-    target_id: id,
-    details: {},
+  const { data, error } = await supabase.functions.invoke('invite-staff', {
+    body: {
+      action: 'revoke',
+      invitation_id: id,
+    },
   });
+  if (error || data?.error) {
+    // Preserve direct admin RLS revoke if Edge Function call hits transient error
+    const { error: dbErr } = await supabase
+      .from('staff_invitations')
+      .update({ status: 'revoked' })
+      .eq('id', id)
+      .eq('status', 'pending');
+    if (dbErr) throw dbErr;
+
+    await supabase.from('admin_audit_logs').insert({
+      actor_user_id: adminUserId,
+      action: 'staff_invitation_revoked',
+      target_table: 'staff_invitations',
+      target_id: id,
+      details: {},
+    });
+  }
 }

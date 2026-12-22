@@ -192,10 +192,10 @@ export function StaffDashboard({ roleLabel = 'Coach' }) {
                 image={spotlightCoach}
                 onStatsArrowClick={() => setTab('shortlists')}
                 stats={[
-                  { label: 'Verified', value: stats.verified_athletes, dotColor: '#38BDF8', progress: Math.min(100, Math.max(15, stats.verified_athletes * 10)) },
-                  { label: 'Sports', value: stats.active_sports, dotColor: '#F472B6', progress: 80 },
-                  { label: 'Shortlisted', value: shortlists.length, dotColor: '#E86A2C', progress: Math.min(100, shortlists.length * 20) },
-                  { label: 'Invites', value: invitations.length, dotColor: '#F08C58', progress: Math.min(100, invitations.length * 20) },
+                  { label: 'Verified', value: stats.verified_athletes, dotColor: '#7A97B8', progress: Math.min(100, Math.max(15, stats.verified_athletes * 10)) },
+                  { label: 'Sports', value: stats.active_sports, dotColor: '#F5F7F9', progress: 80 },
+                  { label: 'Shortlisted', value: shortlists.length, dotColor: '#2563EB', progress: Math.min(100, shortlists.length * 20) },
+                  { label: 'Invites', value: invitations.length, dotColor: '#60A5FA', progress: Math.min(100, invitations.length * 20) },
                 ]}
               />
             </div>
@@ -205,19 +205,19 @@ export function StaffDashboard({ roleLabel = 'Coach' }) {
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-semibold text-white">Scouting Activity</span>
-                    <Zap className="w-3.5 h-3.5 text-[#E86A2C]" />
+                    <Zap className="w-3.5 h-3.5 text-[#2563EB]" />
                   </div>
                 </div>
                 <SmoothLineChart
                   labels={inviteSeries.labels}
                   primarySeries={inviteSeries.values}
                   secondarySeries={shortlistSeries.values}
-                  primaryColor="#E86A2C"
+                  primaryColor="#2563EB"
                   secondaryColor="#F4F8FB"
                 />
                 <div className="flex items-center gap-4 text-[11px] text-[#A5B8C8] mt-1">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#E86A2C]" /> Invitations
+                    <span className="w-2 h-2 rounded-full bg-[#2563EB]" /> Invitations
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-white/80" /> Shortlists
@@ -229,8 +229,8 @@ export function StaffDashboard({ roleLabel = 'Coach' }) {
                 <div className="space-y-2">
                   <p className="text-xs font-medium text-white/80">Accepted Invitations</p>
                   <div className="flex items-center gap-2">
-                    <MiniSparkline values={inviteSeries.values} color="#E86A2C" />
-                    <span className="text-[11px] text-[#E86A2C] font-semibold">Live</span>
+                    <MiniSparkline values={inviteSeries.values} color="#2563EB" />
+                    <span className="text-[11px] text-[#2563EB] font-semibold">Live</span>
                   </div>
                   <p className="text-3xl font-extrabold text-[#FFFFFF] font-display leading-none">
                     {acceptedCount}
@@ -272,7 +272,7 @@ export function StaffDashboard({ roleLabel = 'Coach' }) {
                     className="rounded-[20px] bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.08] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all"
                   >
                     <div>
-                      <Link to={`/athletes/${item.athlete_id}`} className="font-semibold text-white hover:text-[#E86A2C]">
+                      <Link to={`/athletes/${item.athlete_id}`} className="font-semibold text-white hover:text-[#2563EB]">
                         {item.full_name}
                       </Link>
                       <p className="text-xs text-[#A5B8C8]">
@@ -283,7 +283,7 @@ export function StaffDashboard({ roleLabel = 'Coach' }) {
                       <Button variant="accent" size="sm" icon={Send} onClick={() => setInviteTarget(item)}>
                         Invite
                       </Button>
-                      <Link to={`/athletes/${item.athlete_id}`} className="text-white/60 hover:text-[#E86A2C]">
+                      <Link to={`/athletes/${item.athlete_id}`} className="text-white/60 hover:text-[#2563EB]">
                         <ArrowUpRight className="w-4 h-4" />
                       </Link>
                     </div>
@@ -318,7 +318,7 @@ export function StaffDashboard({ roleLabel = 'Coach' }) {
               {shortlists.map((item) => (
                 <div key={item.shortlist_id} className="bg-white/[0.05] border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <Link to={`/athletes/${item.athlete_id}`} className="font-semibold text-white hover:text-[#E86A2C]">
+                    <Link to={`/athletes/${item.athlete_id}`} className="font-semibold text-white hover:text-[#2563EB]">
                       {item.full_name}
                     </Link>
                     <p className="text-xs text-[#A5B8C8] mt-0.5">{formatLocation(item.city, null, item.state)} {item.age_group ? `· ${item.age_group}` : ''}</p>

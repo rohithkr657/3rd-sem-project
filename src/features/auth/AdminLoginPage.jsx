@@ -20,7 +20,6 @@ export function AdminLoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
-  const [setupAvailable, setSetupAvailable] = useState(false);
 
   // Resend verification email state (when email is not yet confirmed)
   const [unverifiedEmail, setUnverifiedEmail] = useState('');
@@ -42,14 +41,6 @@ export function AdminLoginPage() {
       setInfo('Verification successful! Your email is confirmed. You may now sign in to the Admin Dashboard.');
     }
   }, [searchParams]);
-
-  // Check if one-time initial setup is still unlocked (only shows setup link when 0 admins exist)
-  useEffect(() => {
-    supabase
-      .rpc('is_admin_setup_available')
-      .then(({ data }) => setSetupAvailable(data === true))
-      .catch(() => setSetupAvailable(false));
-  }, []);
 
   // Countdown for resend rate limit
   useEffect(() => {
@@ -154,11 +145,11 @@ export function AdminLoginPage() {
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12 field-grid-bg">
       <div className="w-full max-w-md space-y-6 animate-fade-up">
         <div className="text-center space-y-3">
-          <div className="w-14 h-14 rounded-2xl bg-[#E86A2C]/15 border border-[#E86A2C]/40 flex items-center justify-center mx-auto shadow-[0_0_32px_rgba(232,106,44,0.18)]">
-            <ShieldCheck className="w-7 h-7 text-[#E86A2C]" />
+          <div className="w-14 h-14 rounded-2xl bg-[#2563EB]/15 border border-[#2563EB]/40 flex items-center justify-center mx-auto shadow-[0_0_32px_rgba(37,99,235,0.18)]">
+            <ShieldCheck className="w-7 h-7 text-[#2563EB]" />
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E86A2C]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#2563EB]">
               Restricted Access
             </p>
             <h1 className="text-3xl font-extrabold text-white mt-1">Admin Sign In</h1>
@@ -216,26 +207,17 @@ export function AdminLoginPage() {
             )}
           </form>
 
-          <div className="mt-5 pt-4 border-t border-white/10 text-center space-y-2">
-            {setupAvailable ? (
-              <p className="text-xs text-[#A5B8C8]">
-                First-time setup not completed yet?{' '}
-                <Link to="/admin/setup" className="text-[#E86A2C] font-semibold hover:underline">
-                  Complete one-time owner setup
-                </Link>
-              </p>
-            ) : (
-              <p className="text-[11px] text-[#7D96AA] leading-relaxed">
-                Admin registration is permanently locked. Only the verified owner account can sign in.
-              </p>
-            )}
+          <div className="mt-5 pt-4 border-t border-white/10 text-center">
+            <p className="text-[11px] text-[#7D96AA] leading-relaxed">
+              Admin registration is permanently disabled. Only the verified owner account can sign in.
+            </p>
           </div>
         </Card>
 
         <div className="text-center">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs text-[#A5B8C8] hover:text-[#E86A2C] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-[#A5B8C8] hover:text-[#2563EB] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Return to FIELDLOG Home
           </Link>

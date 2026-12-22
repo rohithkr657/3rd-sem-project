@@ -81,7 +81,7 @@ export function DiscoverAthletesPage({ renderCardActions }) {
     <div className={renderCardActions ? 'space-y-6' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6'}>
       {!renderCardActions && (
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#E86A2C] mb-1">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB] mb-1">
             Verified Talent Directory
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold text-[#F8FAFC]">Discover Athletes</h1>

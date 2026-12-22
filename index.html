@@ -14,8 +14,18 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('fieldlog_theme') || 'midnight-navy';
+          var g = localStorage.getItem('fieldlog_glass') || 'premium';
+          document.documentElement.setAttribute('data-theme', t);
+          document.documentElement.setAttribute('data-glass', g);
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#07131D] text-[#F4F8FB] antialiased selection:bg-[#A3E635]/35 selection:text-white">
+  <body class="antialiased selection:bg-[#2563EB]/35 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

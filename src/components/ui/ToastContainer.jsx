@@ -35,7 +35,7 @@ export function ToastProvider({ children }) {
             >
               <Icon
                 className={`w-5 h-5 shrink-0 mt-0.5 ${
-                  t.type === 'error' ? 'text-[#E86A2C]' : t.type === 'success' ? 'text-[#E86A2C]' : 'text-white/75'
+                  t.type === 'error' ? 'text-[#2563EB]' : t.type === 'success' ? 'text-[#2563EB]' : 'text-white/75'
                 }`}
               />
               <div className="flex-1 min-w-0">

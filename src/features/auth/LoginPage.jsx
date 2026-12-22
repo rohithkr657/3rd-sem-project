@@ -102,12 +102,12 @@ export function LoginPage() {
               setError('');
               setMessage('');
             }}
-            className="text-[#E86A2C] hover:underline cursor-pointer"
+            className="text-[#2563EB] hover:underline cursor-pointer"
           >
             {mode === 'login' ? 'Forgot password?' : 'Back to sign in'}
           </button>
           <Link to="/register" className="hover:text-white">
-            New athlete? <span className="text-[#E86A2C] font-medium">Register</span>
+            New athlete? <span className="text-[#2563EB] font-medium">Register</span>
           </Link>
         </div>
       </Card>
