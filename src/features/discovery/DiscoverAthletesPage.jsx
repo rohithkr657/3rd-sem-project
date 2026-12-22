@@ -19,6 +19,8 @@ export function DiscoverAthletesPage({ renderCardActions }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showFilters, setShowFilters] = useState(true);
+  const [sortBy, setSortBy] = useState('recent');
+  const [minExp, setMinExp] = useState('');
 
   const [filters, setFilters] = useState({
     search: '',
@@ -65,6 +67,8 @@ export function DiscoverAthletesPage({ renderCardActions }) {
       ageGroup: '',
     };
     setFilters(empty);
+    setMinExp('');
+    setSortBy('recent');
     runSearch(empty);
   };
 
@@ -184,6 +188,25 @@ export function DiscoverAthletesPage({ renderCardActions }) {
                 </option>
               ))}
             </Select>
+            <Input
+              label="Min Experience (yrs)"
+              type="number"
+              min={0}
+              max={50}
+              placeholder="e.g., 2"
+              value={minExp}
+              onChange={(e) => setMinExp(e.target.value)}
+            />
+            <Select
+              label="Sort By"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+            >
+              <option value="recent">Newest Verified</option>
+              <option value="experience">Most Experienced</option>
+              <option value="achievements">Most Achievements</option>
+              <option value="name">Name (A–Z)</option>
+            </Select>
           </div>
         )}
       </form>
@@ -204,21 +227,41 @@ export function DiscoverAthletesPage({ renderCardActions }) {
           }
         />
       ) : (
-        <>
-          <p className="text-xs text-[#A5B8C8]">
-            Showing <strong className="text-white">{athletes.length}</strong> verified athlete
-            {athletes.length === 1 ? '' : 's'}
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {athletes.map((athlete) => (
-              <AthleteCard
-                key={athlete.athlete_id}
-                athlete={athlete}
-                actions={renderCardActions ? renderCardActions(athlete) : null}
-              />
-            ))}
-          </div>
-        </>
+        (() => {
+          const minExpNum = minExp !== '' ? Number(minExp) : null;
+          const visible = athletes
+            .filter((a) => minExpNum === null || Number(a.experience_years || 0) >= minExpNum)
+            .sort((a, b) => {
+              if (sortBy === 'experience') return Number(b.experience_years || 0) - Number(a.experience_years || 0);
+              if (sortBy === 'achievements') return Number(b.achievement_count || 0) - Number(a.achievement_count || 0);
+              if (sortBy === 'name') return String(a.full_name || '').localeCompare(String(b.full_name || ''));
+              return 0;
+            });
+          return visible.length === 0 ? (
+            <EmptyState
+              icon={Users}
+              title="No athletes match minimum experience"
+              description="Lower the minimum experience filter to see more verified profiles."
+              action={<Button variant="secondary" onClick={handleReset}>Clear filters</Button>}
+            />
+          ) : (
+            <>
+              <p className="text-xs text-[#A5B8C8]">
+                Showing <strong className="text-white">{visible.length}</strong> verified athlete
+                {visible.length === 1 ? '' : 's'}
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {visible.map((athlete) => (
+                  <AthleteCard
+                    key={athlete.athlete_id}
+                    athlete={athlete}
+                    actions={renderCardActions ? renderCardActions(athlete) : null}
+                  />
+                ))}
+              </div>
+            </>
+          );
+        })()
       )}
     </div>
   );

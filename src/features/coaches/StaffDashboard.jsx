@@ -236,9 +236,17 @@ export function StaffDashboard({ roleLabel = 'Coach' }) {
                     {acceptedCount}
                   </p>
                 </div>
-                <Button size="sm" onClick={() => setTab('discover')}>
-                  Discover
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Link to="/opportunities">
+                    <Button variant="secondary" size="sm">Opportunities</Button>
+                  </Link>
+                  <Link to="/messages">
+                    <Button variant="secondary" size="sm">Messages</Button>
+                  </Link>
+                  <Button size="sm" onClick={() => setTab('discover')}>
+                    Discover
+                  </Button>
+                </div>
               </div>
             </div>
           </div>

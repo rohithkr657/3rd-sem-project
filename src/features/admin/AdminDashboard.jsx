@@ -373,6 +373,41 @@ export function AdminDashboard() {
                 </div>
               </div>
 
+              {/* Sports Catalog Status Breakdown */}
+              <div className="rounded-[26px] bg-white/[0.05] backdrop-blur-xl border border-white/[0.11] p-5 sm:p-6">
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <h3 className="text-base font-bold text-white">Active Platform Snapshot</h3>
+                  <button
+                    type="button"
+                    onClick={() => setTab('sports')}
+                    className="px-4 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs text-white/85 cursor-pointer"
+                  >
+                    Manage Sports
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  {[
+                    { label: 'Active Sports', value: sports.filter((s) => s.is_active).length, total: Math.max(sports.length, 1) },
+                    { label: 'Verified Athletes', value: verifiedAthletes.length, total: Math.max(athletes.length, 1) },
+                    { label: 'Open Inquiries', value: newInquiries.length, total: Math.max(inquiries.length, 1) },
+                    { label: 'Open Reports', value: openReports.length, total: Math.max(safetyReports.length, 1) },
+                  ].map((item) => (
+                    <div key={item.label} className="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-4 space-y-2">
+                      <div className="flex items-center justify-between text-xs text-white/60">
+                        <span>{item.label}</span>
+                        <span className="font-bold text-white">{item.value}</span>
+                      </div>
+                      <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-[#E86A2C] rounded-full transition-all duration-500"
+                          style={{ width: `${Math.min(100, Math.round((item.value / item.total) * 100))}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* Bottom Full-Width Activity Table Panel */}
               <div className="rounded-[26px] bg-white/[0.05] backdrop-blur-xl border border-white/[0.11] p-5 sm:p-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">

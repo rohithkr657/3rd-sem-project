@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, Search, LogOut, LayoutDashboard, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Search, LogOut, LayoutDashboard, ArrowUpRight, MessageSquare } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { signOut } from '../../services/authService';
 import { getDashboardRoute } from '../shared/ProtectedRoute';
@@ -84,6 +84,14 @@ export function Navbar() {
 
           {user && profile ? (
             <>
+              <Link
+                to="/messages"
+                aria-label="Direct Messages"
+                title="Direct Messages"
+                className="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-white/85 hover:text-[#E86A2C] transition-colors"
+              >
+                <MessageSquare className="w-4 h-4" />
+              </Link>
               <Link
                 to={getDashboardRoute(profile.role)}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#E86A2C] text-[#0D1319] hover:text-white text-[13px] font-semibold transition-all"

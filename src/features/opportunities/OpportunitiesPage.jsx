@@ -32,6 +32,7 @@ export function OpportunitiesPage() {
   const [opportunities, setOpportunities] = useState([]);
   const [sports, setSports] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState('');
   const [filters, setFilters] = useState({ sportId: '', type: '', state: '' });
 
   const [postOpen, setPostOpen] = useState(false);
@@ -129,7 +130,13 @@ export function OpportunitiesPage() {
       </div>
 
       {/* Filters */}
-      <div className="glass-panel rounded-3xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="glass-panel rounded-3xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <Input
+          label="Search"
+          placeholder="Title, club, city..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
         <Select label="Sport" value={filters.sportId} onChange={(e) => setFilters({ ...filters, sportId: e.target.value })}>
           <option value="">All sports</option>
           {sports.map((s) => (
@@ -152,7 +159,15 @@ export function OpportunitiesPage() {
 
       {loading ? (
         <Spinner label="Loading opportunities..." />
-      ) : opportunities.length === 0 ? (
+      ) : opportunities.filter((o) => {
+          const q = query.trim().toLowerCase();
+          if (!q) return true;
+          return [o.title, o.organization, o.city, o.state, o.sport_name, o.description]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase()
+            .includes(q);
+        }).length === 0 ? (
         <EmptyState
           icon={Trophy}
           title="No open opportunities yet"
@@ -161,7 +176,17 @@ export function OpportunitiesPage() {
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {opportunities.map((opp) => (
+          {opportunities
+            .filter((o) => {
+              const q = query.trim().toLowerCase();
+              if (!q) return true;
+              return [o.title, o.organization, o.city, o.state, o.sport_name, o.description]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase()
+                .includes(q);
+            })
+            .map((opp) => (
             <Card key={opp.id} hover className="flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
